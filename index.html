@@ -66,8 +66,96 @@ p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0
 @media(max-height:760px){.gcard{padding:14px}.gsvg{max-height:34vh}}
 
 /* ===== BẢNG MỀM MẠI: trên cố định / giữa cuộn / dưới cố định ===== */
-#ttl{font-size:clamp(16px,1.9vw,22px);margin:0;letter-spacing:.2px}
-.sub{color:var(--mu);font-size:11.5px;margin:0;font-style:italic}
+/* ===== NHẬT KÝ THEO NGÀY (giao diện web) ===== */
+.slide.tbl{max-width:1520px;padding:64px 3vw 36px;gap:14px}
+.dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;flex:none}
+.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--a1);font-weight:700;margin:0 0 6px}
+#ttl{font-size:clamp(20px,2.4vw,30px);margin:0;letter-spacing:-.5px;line-height:1.15}
+.sub{color:var(--mu);font-size:12.5px;margin:6px 0 0;max-width:760px;line-height:1.5}
+.seg{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative;flex:none}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--mu);font:inherit;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;transition:color .3s}
+.seg button.act{color:#fff}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--a1);box-shadow:0 6px 18px -6px var(--a1);transition:left .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}
+.dwrap{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}
+.dside{display:flex;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:none;min-height:0}
+.dside::-webkit-scrollbar{display:none}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:16px 18px;flex:none}
+.card h4{margin:0 0 8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mu);font-weight:700}
+.hero{background:radial-gradient(130% 150% at 0% 0%,color-mix(in srgb,var(--a1) 26%,var(--surf)),var(--surf) 62%)}
+.hero small{color:var(--mu);font-size:12px}
+.hero .big{font-size:32px;font-weight:800;letter-spacing:-.8px;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--mu) 14%,transparent);color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.up{background:color-mix(in srgb,var(--a3) 16%,transparent);color:var(--a3)}
+.chip.dn{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.chip.in{background:color-mix(in srgb,var(--a1) 16%,transparent);color:var(--a1)}
+.chip.go{background:color-mix(in srgb,var(--a2) 18%,transparent);color:var(--a2)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mini div{background:color-mix(in srgb,var(--bg) 55%,var(--surf));border-radius:14px;padding:10px 12px;min-width:0}
+.mini small{display:block;color:var(--mu);font-size:11px}
+.mini b{display:block;font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:13px;border-bottom:1px dashed color-mix(in srgb,var(--line) 85%,transparent)}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv span{color:var(--mu)}.kv span em{display:block;font-style:normal;font-size:10.5px;opacity:.8;margin-top:2px}
+.kv b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.kv b small{display:block;font-weight:500;color:var(--mu);font-size:10.5px;margin-top:2px}
+.dmain{display:flex;flex-direction:column;min-height:0;gap:10px}
+.dbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex:none;flex-wrap:wrap}
+.wtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;min-width:0}
+.wtabs::-webkit-scrollbar{display:none}
+.wtabs button,.tgl{flex:none;background:var(--surf);color:var(--mu);border:1px solid var(--line);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;transition:all .25s}
+.wtabs button:hover,.tgl:hover{color:var(--tx);border-color:color-mix(in srgb,var(--a1) 50%,var(--line))}
+.wtabs button.act{background:color-mix(in srgb,var(--a1) 16%,var(--surf));color:var(--a1);border-color:color-mix(in srgb,var(--a1) 55%,transparent)}
+.tgl.act{color:var(--a3);border-color:color-mix(in srgb,var(--a3) 55%,transparent)}
+.dlist{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 6px 24px 0;--gc:118px repeat(7,minmax(0,1fr)) minmax(0,1.05fr)}
+.dcols{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:var(--gc);gap:12px;padding:8px 20px 10px;background:linear-gradient(var(--bg) 75%,transparent);font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+.dcols span{text-align:right;line-height:1.3}.dcols span:first-child{text-align:left}
+.wg{margin-bottom:14px;border:1px solid var(--line);border-radius:22px;background:var(--surf);overflow:hidden;box-shadow:0 18px 40px -30px rgba(0,0,0,.6)}
+.wh{display:flex;align-items:center;gap:12px 16px;padding:14px 20px;cursor:pointer;flex-wrap:wrap;user-select:none;transition:background .25s}
+.wh:hover{background:color-mix(in srgb,var(--a1) 5%,var(--surf))}
+.wh .car{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--mu) 12%,transparent);color:var(--mu);font-size:11px;transition:transform .35s}
+.wg.cl .car{transform:rotate(-90deg)}
+.wh .wn{font-weight:800;font-size:16px;letter-spacing:-.2px}
+.wh .wr{color:var(--mu);font-size:12px;margin-left:-6px}
+.wprog{flex:1;min-width:160px;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+.wprog i{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,transparent);overflow:hidden;display:block}
+.wprog i b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a3));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.wprog i b.neg{background:var(--bad)}
+.wb{overflow:hidden}
+.dy{display:grid;grid-template-columns:var(--gc);align-items:center;gap:12px;padding:12px 20px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:13.5px;font-variant-numeric:tabular-nums;transition:background .25s}
+.dy:hover{background:color-mix(in srgb,var(--a1) 6%,var(--surf))}
+.dy>div{text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dy .dd{display:flex;align-items:center;gap:10px;text-align:left;overflow:visible}
+.dd .wd{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--a1) 13%,transparent);color:var(--a1);font-weight:800;font-size:12px}
+.dd b{display:block;font-size:13.5px}.dd small{display:block;color:var(--mu);font-size:11px;margin-top:1px}
+.dy .mu{color:var(--mu)}
+.dy .bal2{font-weight:800;font-size:15px}
+.dy .up{color:var(--a3)}.dy .dn{color:var(--bad)}
+.dy .nil{color:color-mix(in srgb,var(--mu) 55%,transparent)}
+.pc{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px}
+.pc i{width:64px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,transparent);overflow:hidden;display:block}
+.pc i b{display:block;height:100%;border-radius:99px;background:var(--a3)}.pc i b.neg{background:var(--bad)}
+.dy.fut .dd .wd{background:color-mix(in srgb,var(--mu) 12%,transparent);color:var(--mu)}
+.dy.fut>div:not(.dd){opacity:.55}
+.dy.cur{background:color-mix(in srgb,var(--a2) 9%,var(--surf));box-shadow:inset 3px 0 var(--a2)}
+.dy.cur .wd{background:var(--a2);color:#2b1d00}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:var(--a2);color:#2b1d00;vertical-align:1px}
+.wf{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 20px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);background:color-mix(in srgb,var(--bg) 35%,var(--surf))}
+.empty{text-align:center;color:var(--mu);padding:40px 0;font-size:14px}
+#rawv[hidden],#cardv[hidden]{display:none!important}
+@media(max-width:1100px){.dwrap{grid-template-columns:250px minmax(0,1fr)}.dlist{--gc:100px repeat(7,minmax(0,1fr)) minmax(0,1fr)}.dy{font-size:12.5px;gap:8px}.dcols{gap:8px}}
+@media(max-width:900px){
+ .slide.tbl{overflow:hidden;padding-top:66px}
+ .dwrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px}
+ .dside{flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
+ .dside .card{min-width:260px;scroll-snap-align:start}
+ .dcols{display:none}
+ .dy{grid-template-columns:1fr 1fr;gap:6px 14px;padding:14px 16px}
+ .dy .dd{grid-column:1/-1;margin-bottom:4px}
+ .dy>div:not(.dd){display:flex;justify-content:space-between;gap:8px;font-size:13px}
+ .dy>div:not(.dd)::before{content:attr(data-l);color:var(--mu);font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pc{flex-direction:row;align-items:center}
+}
 .tw{flex:1;min-height:0;overflow-x:auto;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:22px;background:var(--surf);box-shadow:0 24px 60px -24px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.08)}
 .in{min-width:1080px;height:100%;display:flex;flex-direction:column}
 .hd,.ft{flex:none;position:relative;z-index:2}
@@ -134,13 +222,6 @@ nav i.on{background:var(--a1);transform:scale(1.5)}
   <div class="kpis" id="kpis"></div>
 </section>
 
-<section class="slide" data-t="Số dư theo ngày">
-  <h2>Số dư cuối ngày thực tế</h2>
-  <p class="lead" style="margin-bottom:0">Chọn dạng biểu đồ bạn thích:</p>
-  <div class="tools" data-chart="c1"></div>
-  <div class="box"><canvas id="c1"></canvas></div>
-</section>
-
 <section class="slide" id="sg" data-t="Tăng trưởng theo tuần">
   <div class="gtop">
     <div>
@@ -168,20 +249,37 @@ nav i.on{background:var(--a1);transform:scale(1.5)}
   </div>
 </section>
 
+<section class="slide tbl" data-t="Bảng chi tiết">
+  <div class="dtop">
+    <div><p class="eyebrow">Nhật ký giao dịch</p><h2 id="ttl"></h2><p class="sub" id="sub"></p></div>
+    <div class="seg" id="vseg"><span class="pill"></span><button class="act" data-v="card">Dạng thẻ</button><button data-v="raw">Bảng gốc</button></div>
+  </div>
+  <div class="dwrap" id="cardv">
+    <aside class="dside scroll" id="dside"></aside>
+    <div class="dmain">
+      <div class="dbar"><div class="wtabs" id="wtabs"></div><button class="tgl" id="onlyAct">Ẩn ngày chưa có số liệu</button></div>
+      <div class="dlist scroll" id="dlist"></div>
+    </div>
+  </div>
+  <div class="tw" id="rawv" hidden><div class="in">
+    <div class="hd" id="hd"></div>
+    <div class="tb scroll" id="tb"></div>
+    <div class="ft" id="ft"></div>
+  </div></div>
+</section>
+
+<section class="slide" data-t="Số dư theo ngày">
+  <h2>Số dư cuối ngày thực tế</h2>
+  <p class="lead" style="margin-bottom:0">Chọn dạng biểu đồ bạn thích:</p>
+  <div class="tools" data-chart="c1"></div>
+  <div class="box"><canvas id="c1"></canvas></div>
+</section>
+
 <section class="slide" data-t="Mục tiêu theo tuần">
   <h2>Lộ trình mục tiêu theo tuần</h2>
   <p class="lead" style="margin-bottom:0">Mục tiêu KB1, KB2 so với số dư thực tế cuối mỗi tuần.</p>
   <div class="tools" data-chart="c3"></div>
   <div class="box"><canvas id="c3"></canvas></div>
-</section>
-
-<section class="slide tbl" data-t="Bảng chi tiết">
-  <div><h2 id="ttl"></h2><p class="sub" id="sub"></p></div>
-  <div class="tw"><div class="in">
-    <div class="hd" id="hd"></div>
-    <div class="tb scroll" id="tb"></div>
-    <div class="ft" id="ft"></div>
-  </div></div>
 </section>
 
 <div class="hint">Cuộn chuột · vuốt · phím ↑ ↓ chuyển slide · ← → đổi tuần · <span id="st">Đang tải dữ liệu…</span></div>
@@ -310,7 +408,8 @@ $('kpis').innerHTML=kp.map(k=>`<div class="kpi"><small>${k[0]}</small><div class
 
 /* ===== BẢNG: HEADER CỐ ĐỊNH (dòng 1–10) ===== */
 const CG='<colgroup>'+[9,8,9,8,9,10,10,9,9,9.5,9.5].map(w=>`<col style="width:${w}%">`).join('')+'</colgroup>';
-$('ttl').textContent=DATA.title;$('sub').textContent=DATA.sub||'';
+const nice=t=>{t=String(t||'').toLocaleLowerCase('vi-VN');return t.charAt(0).toLocaleUpperCase('vi-VN')+t.slice(1)};
+$('ttl').textContent=/[a-zà-ỹ]/.test(DATA.title)?DATA.title:nice(DATA.title);$('sub').textContent=DATA.sub||'';
 $('hd').innerHTML=`<table>${CG}
 <tr><td class="band" colspan="3">THÔNG SỐ ĐẦU VÀO</td><td colspan="8" style="border-color:transparent"></td></tr>
 ${DATA.inputs.map(r=>`<tr><td class="lb" colspan="2">${esc(r[0])}</td><td class="vl">${esc(r[2])}</td><td></td>${[4,5,6,7,8,9,10].map(i=>`<td class="sd">${esc(r[i])}</td>`).join('')}</tr>`).join('')}
@@ -342,7 +441,6 @@ const smRows=DATA.sums.map(r=>{
  return `<tr class="sm">${cells.join('')}</tr>`;
 }).join('');
 $('ft').innerHTML=`<table>${CG}${tot}${smRows}</table>`;
-window.focusLast=()=>{const tb=$('tb'),el=tb.querySelector('tr.cur');if(el)tb.scrollTop=Math.max(0,el.offsetTop-tb.clientHeight/2+el.offsetHeight/2);};
 
 /* ===== DỮ LIỆU THEO TUẦN ===== */
 const wk=[...new Set(R.map(r=>r.w).filter(Boolean))];
@@ -354,6 +452,87 @@ function weekStats(w){
  const kr=rows.find(r=>r.kb1!=null);
  return{rows,a,pct:has?(g-1)*100:null,pl:a.reduce((s,r)=>s+(r.pl||0),0),end:a.length?a[a.length-1].close:null,kb:kr?kr.kb1:null};
 }
+
+/* ===== NHẬT KÝ DẠNG THẺ ===== */
+const sgnN=n=>n==null?'':(n>0?'+':'')+f(n);
+const cls=n=>n==null?'':n>0?'up':n<0?'dn':'';
+const WD=['CN','T2','T3','T4','T5','T6','T7'];
+const wday=d=>{const m=d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?WD[new Date(+m[3],m[2]-1,+m[1]).getDay()]:''};
+const H=DATA.head.map(h=>String(h||'').replace(/\s*\(\s*6H sáng\s*\)/i,'').trim());
+const dTarget=k1*100/(num(inp(/số ngày/i))||5);
+const pMax=Math.max(dTarget,...R.map(r=>Math.abs(r.pct||0)));
+const nilS='<span class="nil">—</span>';
+(function sidebar(){
+ const pl=num(T[6]),dep=num(T[3]),diff=num(T[10]);
+ let h=`<div class="card hero"><small>Số dư hiện tại</small><div class="big">$${f(lastBal)}</div>
+ <div class="chips">${T[6]?`<span class="chip ${cls(pl)}">Lãi/Lỗ ${esc(T[6])}</span>`:''}${T[7]?`<span class="chip ${sg(T[7])}">${esc(T[7])}</span>`:''}</div>
+ <div class="mini"><div><small>Vốn gốc</small><b>${esc(inp(/vốn gốc/i)||T[2]||'—')}</b></div><div><small>Tổng nạp / rút</small><b class="${dep>0?'':cls(dep)}">${esc(T[3]||'0')}</b></div>
+ <div><small>Mục tiêu KB1</small><b>${esc(T[9]||'—')}</b></div><div><small>Chênh lệch KB1</small><b class="${cls(diff)}" style="color:var(--${diff<0?'bad':diff>0?'a3':'tx'})">${esc(T[10]||'—')}</b></div></div></div>`;
+ if(DATA.sums.length)h+=`<div class="card"><h4>Chỉ số hiệu suất</h4>${DATA.sums.map(r=>`<div class="kv"><span>${esc(r[0])}<em>${esc(r[1])}</em></span><b style="color:var(--${sg(r[7])==='dn'?'bad':sg(r[7])==='up'?'a3':'tx'})">${esc(r[7]||'—')}${r[10]?`<small>KB: ${esc(r[10])}</small>`:''}</b></div>`).join('')}</div>`;
+ h+=`<div class="card"><h4>Thông số đầu vào</h4>${DATA.inputs.map(r=>`<div class="kv"><span>${esc(String(r[0]).replace(/:\s*$/,''))}</span><b>${esc(r[2])}</b></div>`).join('')}</div>`;
+ $('dside').innerHTML=h;
+})();
+let fW='all',onlyA=false;
+function renderList(){
+ const L=['',H[2],H[3],H[4],H[5],H[6],H[7],H[8],H[10]];
+ const cols=`<div class="dcols">${['Ngày',...L.slice(1)].map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+ const groups=wk.filter(w=>fW==='all'||w===fW).map(w=>{
+  const s=weekStats(w),idx=[];
+  days.forEach((o,i)=>{if(o.c[1]===w)idx.push(i)});
+  const rows=idx.filter(i=>!onlyA||num(days[i].c[5])!=null).map(i=>{
+   const c=days[i].c,cl=num(c[5]),fut=cl==null,dep=num(c[3]),pl=num(c[6]),pc=num(c[7]),df=num(c[10]);
+   const pcw=pc==null?0:Math.min(100,Math.abs(pc)/pMax*100);
+   return `<div class="dy ${fut?'fut':''} ${i===curIdx?'cur':''}">
+    <div class="dd"><span class="wd">${wday(c[0])}</span><div><b>${esc(c[0].slice(0,5))}${i===curIdx?'<span class="tag">Mới nhất</span>':''}</b><small>${fut?'Chờ cập nhật':esc(c[0].slice(6))}</small></div></div>
+    <div class="mu" data-l="${esc(L[1])}">${num(c[2])!=null?f(num(c[2])):nilS}</div>
+    <div data-l="${esc(L[2])}">${dep?`<span class="chip ${dep>0?'in':'dn'}">${dep>0?'Nạp':'Rút'} ${sgnN(dep)}</span>`:nilS}</div>
+    <div data-l="${esc(L[3])}">${num(c[4])!=null?f(num(c[4])):nilS}</div>
+    <div class="bal2" data-l="${esc(L[4])}">${fut?nilS:f(cl)}</div>
+    <div class="${cls(pl)}" data-l="${esc(L[5])}">${pl!=null?sgnN(pl):nilS}</div>
+    <div data-l="${esc(L[6])}">${pc!=null?`<span class="pc"><span class="${cls(pc)}">${sgnN(pc)}%</span><i><b class="${pc<0?'neg':''}" style="width:${pcw}%"></b></i></span>`:nilS}</div>
+    <div class="mu" data-l="${esc(L[7])}">${c[8]?esc(c[8]):nilS}</div>
+    <div class="${cls(df)}" data-l="${esc(L[8])}">${df!=null?sgnN(df):nilS}</div>
+   </div>`;}).join('');
+  const prog=s.pct==null?0:Math.min(100,Math.abs(s.pct)/(k1*100)*100);
+  const first=days[idx[0]]?.c[0]?.slice(0,5)||'',last=days[idx[idx.length-1]]?.c[0]?.slice(0,5)||'';
+  const diff=s.end!=null&&s.kb!=null?s.end-s.kb:null;
+  return `<section class="wg" data-w="${esc(w)}">
+   <div class="wh"><span class="car">▼</span><span class="wn">${esc(w)}</span><span class="wr">${first} – ${last}</span>
+    <div class="wprog"><i><b class="${s.pct<0?'neg':''}" data-w="${prog}"></b></i><span>${s.pct!=null?sgnN(s.pct)+'%':'0%'} / KB1 ${f(k1*100).replace(',00','')}%</span></div>
+    <span class="chip">${s.a.length}/${s.rows.length} ngày</span></div>
+   <div class="wb">${rows||'<div class="empty">Chưa có ngày nào có số liệu</div>'}
+    <div class="wf">${s.a.length?`<span class="chip ${cls(s.pl)}">Lãi/Lỗ tuần ${sgnN(s.pl)}</span>`:''}${s.end!=null?`<span class="chip">Cuối tuần $${f(s.end)}</span>`:''}${s.kb!=null?`<span class="chip go">Mục tiêu KB1 $${f(s.kb)}</span>`:''}${diff!=null?`<span class="chip ${cls(diff)}">Chênh lệch ${sgnN(diff)}</span>`:''}</div></div>
+  </section>`;}).join('');
+ $('dlist').innerHTML=cols+(groups||'<div class="empty">Không có dữ liệu</div>');
+ requestAnimationFrame(()=>$('dlist').querySelectorAll('.wprog b').forEach(b=>b.style.width=b.dataset.w+'%'));
+ $('dlist').querySelectorAll('.wh').forEach(hh=>hh.onclick=()=>{
+  const g=hh.parentNode,wb=g.querySelector('.wb'),cl=!g.classList.contains('cl');
+  g.classList.toggle('cl',cl);
+  gsap.to(wb,{height:cl?0:'auto',opacity:cl?0:1,duration:.45,ease:'power2.inOut'});
+ });
+}
+$('wtabs').innerHTML=['all',...wk].map(w=>`<button class="${w==='all'?'act':''}" data-w="${esc(w)}">${w==='all'?'Tất cả':esc(w)}</button>`).join('');
+$('wtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ $('wtabs').querySelectorAll('button').forEach(x=>x.classList.toggle('act',x===b));
+ fW=b.dataset.w;renderList();$('dlist').scrollTop=0;
+ gsap.from('#dlist .wg',{opacity:0,y:24,duration:.5,stagger:.06,ease:'power3.out'});};
+$('onlyAct').onclick=e=>{onlyA=!onlyA;e.currentTarget.classList.toggle('act',onlyA);renderList();gsap.from('#dlist .dy',{opacity:0,x:-12,duration:.35,stagger:.02});};
+renderList();
+const seg=$('vseg'),pill=seg.querySelector('.pill');
+const movePill=()=>{const a=seg.querySelector('.act');pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px'};
+seg.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('act'))return;
+ seg.querySelectorAll('button').forEach(x=>x.classList.toggle('act',x===b));movePill();
+ const raw=b.dataset.v==='raw',show=raw?$('rawv'):$('cardv');
+ $('rawv').hidden=!raw;$('cardv').hidden=raw;
+ gsap.fromTo(show,{opacity:0,y:16},{opacity:1,y:0,duration:.45,ease:'power3.out'});focusLast();};
+window.movePill=movePill;
+window.focusLast=()=>{
+ movePill();
+ const tb=$('tb'),el=tb.querySelector('tr.cur');if(el)tb.scrollTop=Math.max(0,el.offsetTop-tb.clientHeight/2+el.offsetHeight/2);
+ const dl=$('dlist'),d=dl.querySelector('.dy.cur');
+ if(d){const top=d.getBoundingClientRect().top-dl.getBoundingClientRect().top+dl.scrollTop;dl.style.scrollBehavior='auto';dl.scrollTop=Math.max(0,top-dl.clientHeight/2+d.offsetHeight/2);}
+ dl.querySelectorAll('.wprog b').forEach(b=>{b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=b.dataset.w+'%'))});
+};
 
 /* ===== ĐỒNG HỒ ===== */
 const GMAX=Math.max(k1*100,1),CX=150,CY=150,RR=108;
