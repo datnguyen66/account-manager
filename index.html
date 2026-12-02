@@ -44,7 +44,7 @@ nav i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:poi
 nav i.on{background:var(--a1);transform:scale(1.5)}
 .hint{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:var(--mu);font-size:12px;z-index:20;text-align:center;white-space:nowrap}
 #st.ok{color:var(--a3)}#st.err{color:var(--bad)}
-@media(max-width:640px){.bal small{display:none}.slide{padding-top:76px}}
+@media(max-width:640px){.bal small{display:none}.slide{padding-top:76px}.hint{white-space:normal;width:90%}}
 </style>
 </head>
 <body>
@@ -96,18 +96,15 @@ nav i.on{background:var(--a1);transform:scale(1.5)}
 
 <script>
 /* ===== CẤU HÌNH GOOGLE SHEETS ===== */
-const SHEET_ID='1Nrre8lCKbUwBOduv5HEvj-4H-zkS12RD'; // ← thay bằng ID của bản Google Sheets thật
-const GID='1488626001';                             // ← gid của sheet Theo_Doi_Thuc_Te
-const FIRST_ROW=11;                                 // dòng đầu tiên có dữ liệu ngày
+const SHEET_ID='1Nrre8lCKbUwBOduv5HEvj-4H-zkS12RD';
+const GID='1488626001';
+const PUB_CSV=''; // (khuyên dùng) dán link "File → Share → Publish to web → CSV" vào đây
 
 /* ===== DỮ LIỆU DỰ PHÒNG (dùng khi không đọc được sheet) ===== */
 let D=[
  {d:'30/11/2026',w:1,open:2600,flow:2600,base:5200,close:5385,pl:185,pct:3.56,kb1:5980,diff:-595},
  {d:'01/12/2026',w:1,open:5385,flow:0,base:5385,close:5525,pl:140,pct:2.60,kb1:null,diff:-455},
- {d:'02/12/2026',w:1,open:5525,flow:0,base:5525,close:5580,pl:55,pct:1.00,kb1:null,diff:-399.7},
- {d:'03/12/2026',w:1,open:5580.3,flow:0,base:5580.3},
- {d:'04/12/2026',w:1,open:5580.3,flow:0,base:5580.3},
- {d:'07/12/2026',w:2,open:5580.3,flow:0,base:5580.3,kb1:6877}];
+ {d:'02/12/2026',w:1,open:5525,flow:0,base:5525,close:5580,pl:55,pct:1.00,kb1:null,diff:-399.7}];
 let KB1=[5980,6877,7908.55,9094.83,10459.06,12027.92,13832.10,15906.92,18292.96,21036.90,24192.44,27821.30];
 let status={ok:false,msg:'Dùng dữ liệu dự phòng'};
 
@@ -123,26 +120,71 @@ function parseCSV(t){
  if(c||r.length){r.push(c);rows.push(r)}
  return rows;
 }
-// Số kiểu Việt Nam: 5.385,00 → 5385 ; "+3,56%" → 3.56
-const num=s=>{if(s==null)return null;s=String(s).replace(/[+%\s$]/g,'');if(!s||s==='-')return null;
- const v=parseFloat(s.replace(/\./g,'').replace(',','.'));return isNaN(v)?null:v};
+const p2=x=>String(x).padStart(2,'0');
+function normDate(s){
+ s=(s||'').trim();let m;
+ if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/))return p2(m[1])+'/'+p2(m[2])+'/'+m[3];
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return p2(m[3])+'/'+p2(m[2])+'/'+m[1];
+ if(m=s.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})/))return p2(m[3])+'/'+p2(+m[2]+1)+'/'+m[1];
+ return null;
+}
+// Hiểu cả 5.385,00 / 5,385.00 / 5385.00 / "+3,56%"
+function num(s){
+ if(s==null)return null;
+ s=String(s).replace(/[+%\s$đ]/g,'');
+ if(!s||s==='-')return null;
+ const hasD=s.includes('.'),hasC=s.includes(',');
+ if(hasD&&hasC){
+  s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ }else if(hasC){
+  s=/^-?\d{1,3}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.');
+ }else if(hasD){
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ }
+ const v=parseFloat(s);return isNaN(v)?null:v;
+}
+function extract(rows){
+ const out=[];
+ rows.forEach(r=>{
+  const d=normDate(r[0]);if(!d)return;
+  out.push({d,w:parseInt((r[1]||'').replace(/\D/g,''))||0,open:num(r[2]),flow:num(r[3])||0,base:num(r[4]),
+   close:num(r[5]),pl:num(r[6]),pct:num(r[7]),kb1:num(r[9]),diff:num(r[10])});
+ });
+ // Tự điền chỗ trống: vốn đầu ngày, vốn tính lãi, lãi/lỗ, %
+ let prev=null;
+ out.forEach(o=>{
+  if(o.open==null&&prev!=null)o.open=prev;
+  if(o.base==null&&o.open!=null)o.base=o.open+(o.flow||0);
+  if(o.close!=null&&o.base!=null){
+   if(o.pl==null)o.pl=+(o.close-o.base).toFixed(2);
+   if(o.pct==null&&o.base)o.pct=+(o.pl/o.base*100).toFixed(2);
+  }
+  prev=o.close??o.base;
+ });
+ return out;
+}
 async function loadSheet(){
- try{
-  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID}&_=${Date.now()}`;
-  const res=await fetch(url,{cache:'no-store'});
-  if(!res.ok)throw new Error('HTTP '+res.status);
-  const rows=parseCSV(await res.text());
-  const out=[],kb=[];
-  rows.slice(FIRST_ROW-1).forEach(r=>{
-   if(!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test((r[0]||'').trim()))return;
-   const o={d:r[0].trim(),w:parseInt((r[1]||'').replace(/\D/g,''))||0,open:num(r[2]),flow:num(r[3])||0,base:num(r[4]),
-    close:num(r[5]),pl:num(r[6]),pct:num(r[7]),kb1:num(r[9]),diff:num(r[10])};
-   out.push(o);if(o.kb1!=null)kb.push(o.kb1);
-  });
-  if(!out.length)throw new Error('Không thấy dòng dữ liệu (kiểm tra SHEET_ID/GID, FIRST_ROW)');
-  D=out;if(kb.length)KB1=kb;
-  const t=new Date();status={ok:true,msg:'Đã cập nhật '+t.toLocaleTimeString('vi-VN')+' '+t.toLocaleDateString('vi-VN')};
- }catch(e){status={ok:false,msg:'Không đọc được sheet ('+e.message+') – đang dùng dữ liệu dự phòng'}}
+ const t=Date.now(),src=[],urls=[];
+ if(PUB_CSV){src.push('publish');urls.push(PUB_CSV+(PUB_CSV.includes('?')?'&':'?')+'_='+t);}
+ src.push('export');urls.push(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}&_=${t}`);
+ src.push('gviz');urls.push(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID}&_=${t}`);
+ const res=await Promise.allSettled(urls.map(async u=>{
+  const r=await fetch(u,{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return extract(parseCSV(await r.text()));
+ }));
+ let best=null,bi=-1;
+ res.forEach((x,i)=>{if(x.status==='fulfilled'&&x.value.length&&(!best||x.value.length>best.length)){best=x.value;bi=i;}});
+ if(!best){
+  const why=res.map((x,i)=>src[i]+': '+(x.status==='rejected'?x.reason.message:'0 dòng')).join(' | ');
+  status={ok:false,msg:'Không đọc được sheet ('+why+') – dùng dữ liệu dự phòng'};
+  return;
+ }
+ D=best;
+ const kb=D.map(r=>r.kb1).filter(v=>v!=null);
+ if(kb.length)KB1=kb;
+ const n=new Date();
+ status={ok:true,msg:'Đã cập nhật '+n.toLocaleTimeString('vi-VN')+' '+n.toLocaleDateString('vi-VN')+' · '+D.length+' dòng · nguồn '+src[bi]};
 }
 
 /* ===== TOÀN BỘ GIAO DIỆN CHẠY SAU KHI ĐỌC DỮ LIỆU ===== */
@@ -152,11 +194,11 @@ const act=D.filter(r=>r.close!=null);
 const f=(n,s)=>n==null?'':(s&&n>0?'+':'')+n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const last=act[act.length-1]||D[0];
 const lastBal=last.close??last.base??0;
-const capital=(D[0].open||0)+D.reduce((a,r)=>a+(r.flow||0),0);
+const totalFlow=D.reduce((a,r)=>a+(r.flow||0),0);
 const totalPL=act.reduce((a,r)=>a+(r.pl||0),0);
 const pcts=act.map(r=>r.pct).filter(v=>v!=null);
 const avgPct=pcts.length?pcts.reduce((a,b)=>a+b,0)/pcts.length:0;
-const roi=capital?totalPL/(D[0].base||capital)*100:0;
+const roi=D[0].base?totalPL/D[0].base*100:0;
 const st=document.getElementById('st');st.textContent=status.msg;st.className=status.ok?'ok':'err';
 
 /* Header + KPI */
@@ -166,7 +208,7 @@ document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi"><small>${k
 
 /* Bảng */
 document.getElementById('tb').innerHTML=D.map(r=>`<tr><td>${r.d}</td><td>Tuần ${r.w}</td><td>${f(r.open)}</td><td>${r.flow?f(r.flow,1):''}</td><td>${f(r.base)}</td><td>${f(r.close)}</td><td class="${r.pl>0?'up':r.pl<0?'dn':''}">${f(r.pl,1)}</td><td class="${r.pct>0?'up':r.pct<0?'dn':''}">${r.pct!=null?(r.pct>0?'+':'')+f(r.pct)+'%':''}</td><td>${f(r.kb1)}</td><td class="${r.diff<0?'dn':''}">${f(r.diff)}</td></tr>`).join('');
-document.getElementById('tf').innerHTML=`<td colspan="2">Tổng (${D.length} ngày GD)</td><td>${f(D[0].open)}</td><td>${f(D.reduce((a,r)=>a+(r.flow||0),0),1)}</td><td></td><td>${f(lastBal)}</td><td class="${totalPL>=0?'up':'dn'}">${f(totalPL,1)}</td><td>${(roi>=0?'+':'')+f(roi)+'%'}</td><td>${f(KB1[KB1.length-1])}</td><td></td>`;
+document.getElementById('tf').innerHTML=`<td colspan="2">Tổng (${D.length} ngày GD)</td><td>${f(D[0].open)}</td><td>${f(totalFlow,1)}</td><td></td><td>${f(lastBal)}</td><td class="${totalPL>=0?'up':'dn'}">${f(totalPL,1)}</td><td>${(roi>=0?'+':'')+f(roi)+'%'}</td><td>${f(KB1[KB1.length-1])}</td><td></td>`;
 
 /* ===== BIỂU ĐỒ ===== */
 const css=getComputedStyle(document.documentElement);
