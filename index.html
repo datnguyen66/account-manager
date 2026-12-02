@@ -38,11 +38,12 @@ table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;font-va
 th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 th{position:sticky;top:0;background:var(--surf);color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
-tfoot td{font-weight:700;background:var(--bg)}
+tfoot td{font-weight:700;position:sticky;bottom:0;background:var(--bg)}
 nav{position:fixed;right:2.2vw;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
 nav i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s}
 nav i.on{background:var(--a1);transform:scale(1.5)}
-.hint{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:var(--mu);font-size:12px;z-index:20}
+.hint{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:var(--mu);font-size:12px;z-index:20;text-align:center;white-space:nowrap}
+#st.ok{color:var(--a3)}#st.err{color:var(--bad)}
 @media(max-width:640px){.bal small{display:none}.slide{padding-top:76px}}
 </style>
 </head>
@@ -83,42 +84,89 @@ nav i.on{background:var(--a1);transform:scale(1.5)}
 
 <section class="slide" data-t="Bảng chi tiết">
   <h2>Bảng số liệu chi tiết</h2>
-  <p class="lead" style="margin-bottom:12px">Dữ liệu từ file Bang_Tinh_Lai_Kep-v23 (sheet Theo_Doi_Thuc_Te).</p>
+  <p class="lead" style="margin-bottom:12px">Dữ liệu đọc trực tiếp từ Google Sheets mỗi lần tải trang.</p>
   <div class="scroll"><table>
     <thead><tr><th>Ngày</th><th>Tuần</th><th>Vốn đầu ngày</th><th>Nạp/Rút</th><th>Vốn tính lãi</th><th>Số dư cuối ngày</th><th>Lãi/Lỗ</th><th>% TT</th><th>Mục tiêu KB1</th><th>Chênh lệch</th></tr></thead>
     <tbody id="tb"></tbody>
-    <tfoot><tr><td colspan="2">Tổng (60 ngày GD)</td><td>2.600</td><td>+2.600</td><td>5.200</td><td>5.580</td><td>+380,30</td><td>+7,31%</td><td>27.821,30</td><td class="dn">-27.821,30</td></tr></tfoot>
+    <tfoot><tr id="tf"></tr></tfoot>
   </table></div>
 </section>
 
-<div class="hint">Cuộn chuột · vuốt · phím ↑ ↓ để chuyển slide</div>
+<div class="hint">Cuộn chuột · vuốt · phím ↑ ↓ để chuyển slide · <span id="st">Đang tải dữ liệu…</span></div>
 
 <script>
-/* ===== DỮ LIỆU (từ Google Sheet) — sửa tại đây khi có số mới ===== */
-const D=[
+/* ===== CẤU HÌNH GOOGLE SHEETS ===== */
+const SHEET_ID='1Nrre8lCKbUwBOduv5HEvj-4H-zkS12RD'; // ← thay bằng ID của bản Google Sheets thật
+const GID='1488626001';                             // ← gid của sheet Theo_Doi_Thuc_Te
+const FIRST_ROW=11;                                 // dòng đầu tiên có dữ liệu ngày
+
+/* ===== DỮ LIỆU DỰ PHÒNG (dùng khi không đọc được sheet) ===== */
+let D=[
  {d:'30/11/2026',w:1,open:2600,flow:2600,base:5200,close:5385,pl:185,pct:3.56,kb1:5980,diff:-595},
  {d:'01/12/2026',w:1,open:5385,flow:0,base:5385,close:5525,pl:140,pct:2.60,kb1:null,diff:-455},
  {d:'02/12/2026',w:1,open:5525,flow:0,base:5525,close:5580,pl:55,pct:1.00,kb1:null,diff:-399.7},
  {d:'03/12/2026',w:1,open:5580.3,flow:0,base:5580.3},
  {d:'04/12/2026',w:1,open:5580.3,flow:0,base:5580.3},
- {d:'07/12/2026',w:2,open:5580.3,flow:0,base:5580.3,kb1:6877},
- {d:'08/12/2026',w:2,open:5580.3,flow:0,base:5580.3},
- {d:'09/12/2026',w:2,open:5580.3,flow:0,base:5580.3},
- {d:'10/12/2026',w:2,open:5580.3,flow:0,base:5580.3},
- {d:'11/12/2026',w:2,open:5580.3,flow:0,base:5580.3}];
-const KB1=[5980,6877,7908.55,9094.83,10459.06,12027.92,13832.10,15906.92,18292.96,21036.90,24192.44,27821.30];
+ {d:'07/12/2026',w:2,open:5580.3,flow:0,base:5580.3,kb1:6877}];
+let KB1=[5980,6877,7908.55,9094.83,10459.06,12027.92,13832.10,15906.92,18292.96,21036.90,24192.44,27821.30];
+let status={ok:false,msg:'Dùng dữ liệu dự phòng'};
+
+/* ===== ĐỌC GOOGLE SHEETS ===== */
+function parseCSV(t){
+ const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===','){r.push(c);c=''}
+  else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}
+  else if(ch!=='\r')c+=ch}
+ if(c||r.length){r.push(c);rows.push(r)}
+ return rows;
+}
+// Số kiểu Việt Nam: 5.385,00 → 5385 ; "+3,56%" → 3.56
+const num=s=>{if(s==null)return null;s=String(s).replace(/[+%\s$]/g,'');if(!s||s==='-')return null;
+ const v=parseFloat(s.replace(/\./g,'').replace(',','.'));return isNaN(v)?null:v};
+async function loadSheet(){
+ try{
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID}&_=${Date.now()}`;
+  const res=await fetch(url,{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const rows=parseCSV(await res.text());
+  const out=[],kb=[];
+  rows.slice(FIRST_ROW-1).forEach(r=>{
+   if(!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test((r[0]||'').trim()))return;
+   const o={d:r[0].trim(),w:parseInt((r[1]||'').replace(/\D/g,''))||0,open:num(r[2]),flow:num(r[3])||0,base:num(r[4]),
+    close:num(r[5]),pl:num(r[6]),pct:num(r[7]),kb1:num(r[9]),diff:num(r[10])};
+   out.push(o);if(o.kb1!=null)kb.push(o.kb1);
+  });
+  if(!out.length)throw new Error('Không thấy dòng dữ liệu (kiểm tra SHEET_ID/GID, FIRST_ROW)');
+  D=out;if(kb.length)KB1=kb;
+  const t=new Date();status={ok:true,msg:'Đã cập nhật '+t.toLocaleTimeString('vi-VN')+' '+t.toLocaleDateString('vi-VN')};
+ }catch(e){status={ok:false,msg:'Không đọc được sheet ('+e.message+') – đang dùng dữ liệu dự phòng'}}
+}
+
+/* ===== TOÀN BỘ GIAO DIỆN CHẠY SAU KHI ĐỌC DỮ LIỆU ===== */
+function main(){
 const KB2=KB1.map((_,i)=>+(5200*Math.pow(1.3,i+1)).toFixed(2)); // 30%/tuần trên vốn tính lãi 5.200
 const act=D.filter(r=>r.close!=null);
 const f=(n,s)=>n==null?'':(s&&n>0?'+':'')+n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const lastBal=act[act.length-1].close;
+const last=act[act.length-1]||D[0];
+const lastBal=last.close??last.base??0;
+const capital=(D[0].open||0)+D.reduce((a,r)=>a+(r.flow||0),0);
+const totalPL=act.reduce((a,r)=>a+(r.pl||0),0);
+const pcts=act.map(r=>r.pct).filter(v=>v!=null);
+const avgPct=pcts.length?pcts.reduce((a,b)=>a+b,0)/pcts.length:0;
+const roi=capital?totalPL/(D[0].base||capital)*100:0;
+const st=document.getElementById('st');st.textContent=status.msg;st.className=status.ok?'ok':'err';
 
 /* Header + KPI */
 document.getElementById('hb').textContent='$'+f(lastBal);
-const kp=[['Vốn gốc','$'+f(2600)],['Số dư hiện tại','$'+f(lastBal)],['Lãi/Lỗ thuần',f(380.30,1),'up'],['ROI thuần','+7,31%','up'],['TB %/ngày','+2,39%','up'],['Mục tiêu tuần 1','$'+f(5980)]];
+const kp=[['Vốn gốc','$'+f(D[0].open)],['Số dư hiện tại','$'+f(lastBal)],['Lãi/Lỗ thuần',f(totalPL,1),totalPL>=0?'up':'dn'],['ROI thuần',(roi>=0?'+':'')+f(roi)+'%',roi>=0?'up':'dn'],['TB %/ngày',(avgPct>=0?'+':'')+f(avgPct)+'%',avgPct>=0?'up':'dn'],['Mục tiêu tuần 1','$'+f(KB1[0])]];
 document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi"><small>${k[0]}</small><div class="${k[2]||''}">${k[1]}</div></div>`).join('');
 
 /* Bảng */
-document.getElementById('tb').innerHTML=D.map(r=>`<tr><td>${r.d}</td><td>Tuần ${r.w}</td><td>${f(r.open)}</td><td>${r.flow?f(r.flow,1):''}</td><td>${f(r.base)}</td><td>${f(r.close)}</td><td class="${r.pl>0?'up':''}">${f(r.pl,1)}</td><td class="${r.pct>0?'up':''}">${r.pct!=null?'+'+String(r.pct).replace('.',',')+'%':''}</td><td>${f(r.kb1)}</td><td class="${r.diff<0?'dn':''}">${f(r.diff)}</td></tr>`).join('');
+document.getElementById('tb').innerHTML=D.map(r=>`<tr><td>${r.d}</td><td>Tuần ${r.w}</td><td>${f(r.open)}</td><td>${r.flow?f(r.flow,1):''}</td><td>${f(r.base)}</td><td>${f(r.close)}</td><td class="${r.pl>0?'up':r.pl<0?'dn':''}">${f(r.pl,1)}</td><td class="${r.pct>0?'up':r.pct<0?'dn':''}">${r.pct!=null?(r.pct>0?'+':'')+f(r.pct)+'%':''}</td><td>${f(r.kb1)}</td><td class="${r.diff<0?'dn':''}">${f(r.diff)}</td></tr>`).join('');
+document.getElementById('tf').innerHTML=`<td colspan="2">Tổng (${D.length} ngày GD)</td><td>${f(D[0].open)}</td><td>${f(D.reduce((a,r)=>a+(r.flow||0),0),1)}</td><td></td><td>${f(lastBal)}</td><td class="${totalPL>=0?'up':'dn'}">${f(totalPL,1)}</td><td>${(roi>=0?'+':'')+f(roi)+'%'}</td><td>${f(KB1[KB1.length-1])}</td><td></td>`;
 
 /* ===== BIỂU ĐỒ ===== */
 const css=getComputedStyle(document.documentElement);
@@ -187,6 +235,9 @@ let y0;addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
 addEventListener('touchend',e=>{if(e.target.closest('.scroll'))return;const dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)>50)go(cur+(dy>0?1:-1));},{passive:true});
 mark();
 gsap.from('.slide.on h1,.slide.on .lead,.slide.on .kpi',{opacity:0,y:40,duration:1,stagger:.1,ease:'power3.out'});
+}
+
+loadSheet().finally(main); // mỗi lần tải trang: đọc sheet → vẽ giao diện
 </script>
 </body>
 </html>
