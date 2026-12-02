@@ -67,7 +67,7 @@ p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0
 
 /* ===== BẢNG MỀM MẠI: trên cố định / giữa cuộn / dưới cố định ===== */
 /* ===== NHẬT KÝ THEO NGÀY (giao diện web) ===== */
-.slide.tbl{max-width:1520px;padding:64px 3vw 36px;gap:14px}
+.slide.tbl{max-width:min(2300px,100vw);padding:64px 3vw 36px;gap:14px}
 .dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;flex:none}
 .eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--a1);font-weight:700;margin:0 0 6px}
 #ttl{font-size:clamp(20px,2.4vw,30px);margin:0;letter-spacing:-.5px;line-height:1.15}
@@ -76,7 +76,7 @@ p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0
 .seg button{position:relative;z-index:1;background:none;border:0;color:var(--mu);font:inherit;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;transition:color .3s}
 .seg button.act{color:#fff}
 .seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--a1);box-shadow:0 6px 18px -6px var(--a1);transition:left .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}
-.dwrap{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}
+.dwrap{flex:1;min-height:0;display:grid;grid-template-columns:clamp(280px,17vw,400px) minmax(0,1fr);gap:clamp(14px,1.2vw,26px)}
 .dside{display:flex;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:none;min-height:0}
 .dside::-webkit-scrollbar{display:none}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:16px 18px;flex:none}
@@ -150,24 +150,30 @@ p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0
 .dy.sm{font-size:13px;padding-top:10px;padding-bottom:10px}
 .dy.sm .dd b{font-size:13px;font-weight:600}
 .dy.tt .up,.dy.sm .up{color:var(--a3)}.dy.tt .dn,.dy.sm .dn{color:var(--bad)}
-/* Gọn khi xem 1 tuần (máy tính): thấy cả tuần + tổng cộng không cần cuộn */
+/* Xem 1 tuần (máy tính): bảng giãn kín toàn màn hình, màn to hay nhỏ đều vừa */
 @media(min-width:901px){
- .dlist.one{padding-bottom:4px}
  .slide.tbl.one .sub,.slide.tbl.one .eyebrow{display:none}
  .slide.tbl.one .dtop{align-items:center}
- .dlist.one .dcols{padding:2px 20px 6px}
- .dlist.one .wg{margin-bottom:8px;border-radius:18px}
- .dlist.one .wh .car{width:22px;height:22px}
- .dlist.one .dy{padding:var(--rp,7px) 20px}
- .dlist.one .wh{padding:calc(var(--rp,7px) + 1px) 18px}
- .dlist.one .wf{padding:calc(var(--rp,7px) - 1px) 18px}
- .dlist.one .dd .wd{width:34px;height:34px;border-radius:10px;font-size:11.5px}
- .dlist.one .dy:not(.sm) .dd small{display:var(--sm,none)}
- .dlist.one .dy.sm .dd small{display:none}
- .dlist.one .wf .chip{padding:3px 9px;font-size:11.5px}
- .dlist.one .dy.tt .dd b,.dlist.one .dy.sm .dd b{font-size:12.5px}
- .dlist.one .fitw{display:flow-root}
-.endcue{display:none}
+ .dlist.one{padding-bottom:2px;overflow-y:auto;--gc:clamp(118px,9vw,210px) repeat(7,minmax(0,1fr)) minmax(0,1.05fr)}
+ .dlist.one .fitw{display:flex;flex-direction:column;min-height:100%}
+ .dlist.one .dcols{padding:2px 20px 6px;font-size:clamp(10px,min(1.15vh,0.71vw),13px)}
+ .dlist.one .wg{margin-bottom:10px;border-radius:20px;flex:none}
+ .dlist.one .wg:not(.tot){flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+ .dlist.one .wg:not(.tot) .wb{flex:1 1 auto;display:flex;flex-direction:column}
+ .dlist.one .wg.cl,.dlist.one .wg.cl .wb{flex:none}
+ .dlist.one .wg:not(.tot) .dy{flex:1 1 0;min-height:44px}
+ .dlist.one .wg.tot{margin-bottom:0}
+ .dlist.one .wh{padding:clamp(7px,min(1.2vh,0.74vw),16px) 20px}
+ .dlist.one .wf{padding:clamp(6px,min(1vh,0.62vw),14px) 20px}
+ .dlist.one .dy{padding:6px 20px;font-size:clamp(13px,min(1.75vh,1.08vw),19px)}
+ .dlist.one .dy .bal2{font-size:clamp(15px,min(2.1vh,1.30vw),23px)}
+ .dlist.one .dd b{font-size:clamp(13.5px,min(1.8vh,1.12vw),20px)}
+ .dlist.one .dd small{font-size:clamp(11px,min(1.3vh,0.81vw),14px)}
+ .dlist.one .dd .wd{width:clamp(32px,min(4.6vh,2.85vw),52px);height:clamp(32px,min(4.6vh,2.85vw),52px);border-radius:clamp(9px,min(1.3vh,0.81vw),15px);font-size:clamp(11px,min(1.45vh,0.90vw),15px)}
+ .dlist.one .wh .wn{font-size:clamp(15px,min(2vh,1.24vw),22px)}
+ .dlist.one .dy.tt{padding:clamp(8px,min(1.6vh,0.99vw),20px) 20px}
+ .dlist.one .wf .chip{font-size:clamp(11.5px,min(1.4vh,0.87vw),15px)}
+ .dlist.one .endcue{display:none}
 }
 .endcue{text-align:center;color:var(--mu);font-size:12px;padding:6px 0 4px;opacity:.75}
 .empty{text-align:center;color:var(--mu);padding:40px 0;font-size:14px}
@@ -592,19 +598,10 @@ const nilS='<span class="nil">—</span>';
  $('dside').innerHTML=h;
 })();
 let fW='all',onlyA=false;
-function fitOne(){ /* xem 1 tuần: giãn dòng cho vừa khít màn hình, không cần cuộn */
- const d=$('dlist'),w=d.firstElementChild;if(!w)return;
- w.style.zoom='';d.style.removeProperty('--rp');d.style.removeProperty('--sm');
+function fitOne(){ /* xem 1 tuần: nếu màn quá thấp không đủ chỗ thì thu nhỏ nhẹ cho vừa */
+ const d=$('dlist'),w=d.firstElementChild;if(!w)return;w.style.zoom='';
  if(fW==='all'||innerWidth<=900||!d.clientHeight)return;
- const n=d.querySelectorAll('.dy,.wh,.wf').length||1;
- const pb=parseFloat(getComputedStyle(d).paddingBottom)||0;
- const room=()=>d.clientHeight-w.offsetHeight-pb-2;
- const calc=()=>Math.max(4,Math.min(14,7+room()/(2*n)));
- d.style.setProperty('--sm','block'); /* thử hiện dòng phụ (năm / Chờ cập nhật) */
- let rp=calc();if(rp<9){d.style.removeProperty('--sm');rp=calc();}
- d.style.setProperty('--rp',rp.toFixed(1)+'px');
- while(room()<0&&rp>4){rp-=.5;d.style.setProperty('--rp',rp+'px');}
- if(room()<0){d.style.setProperty('--rp','4px');const r=d.clientHeight/(w.offsetHeight+6);if(r<1&&r>.55)w.style.zoom=Math.floor(r*100)/100;}
+ const r=d.clientHeight/d.scrollHeight;if(r<1&&r>.5)w.style.zoom=Math.floor(r*100)/100;
 }
 addEventListener('resize',()=>fitOne());
 function renderList(){
@@ -646,7 +643,7 @@ function renderList(){
   const cellS=(v,i)=>{const t=String(v||'').trim();return `<div class="${t?'':'e'} ${i===7||i===10?sg(t):''}" data-l="${esc(i===10?'KB':M[C.indexOf(i)+1])}">${t?esc(t):''}</div>`;};
   totH=`<section class="wg tot"><div class="wh"><span class="car">▼</span><span class="wn">Tổng cộng toàn kỳ</span><span class="wr">${esc(T[1]||'')}</span>${T[9]?`<span class="chip go" style="margin-left:auto">Mục tiêu KB1 ${esc(T[9])}</span>`:''}</div>
    <div class="wb"><div class="dy tt"><div class="dd"><div><b>${esc(T[0]||'Tổng cộng')}</b><small>${esc(T[1]||'')}</small></div></div>${C.map(i=>cellT(T[i],i)).join('')}</div>
-   ${DATA.sums.map(r=>`<div class="dy sm"><div class="dd"><div><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div></div>${C.map(i=>cellS(r[i],i)).join('')}</div>`).join('')}</div></section>`;
+   </div></section>`;
  }
  $('dlist').classList.toggle('one',fW!=='all');
  document.querySelector('.slide.tbl').classList.toggle('one',fW!=='all');
