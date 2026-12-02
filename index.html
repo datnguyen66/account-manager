@@ -34,6 +34,37 @@ p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0
 .tools button.act{background:var(--a1);color:#fff;border-color:var(--a1)}
 .box{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px;height:min(56vh,480px);position:relative}
 
+/* ===== ĐỒNG HỒ THEO TUẦN ===== */
+.gtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.gtop p.lead{margin:0}
+.wsel{display:flex;align-items:center;gap:8px}
+.wsel button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--tx);cursor:pointer;font-size:16px;line-height:1;transition:.2s}
+.wsel button:hover{border-color:var(--a1);color:var(--a1)}
+.wsel select{appearance:none;-webkit-appearance:none;background:var(--surf);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;font-family:inherit}
+.gwrap{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:18px;align-items:stretch}
+.gcard{background:linear-gradient(180deg,var(--surf),color-mix(in srgb,var(--surf) 88%,#000));border:1px solid var(--line);border-radius:26px;padding:22px 20px 24px;text-align:center;box-shadow:0 24px 60px -28px rgba(0,0,0,.55)}
+.gcard h3{margin:0 0 6px;font-size:13px;color:var(--mu);font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+.gsvg{width:100%;height:auto;display:block;margin:0 auto}
+.gnum{display:inline-block;min-width:180px;padding:8px 24px;border-radius:16px;border:1px solid var(--line);background:var(--bg);font-size:clamp(28px,4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;margin-top:-6px}
+.gsub{color:var(--mu);font-size:12px;margin-top:10px;letter-spacing:.4px}
+.badge{display:inline-block;margin-top:12px;padding:6px 18px;border-radius:999px;font-size:13px;font-weight:700}
+.badge.g{background:color-mix(in srgb,var(--a3) 18%,transparent);color:var(--a3)}
+.badge.a{background:color-mix(in srgb,var(--a2) 20%,transparent);color:var(--a2)}
+.badge.r{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.badge.n{background:color-mix(in srgb,var(--mu) 18%,transparent);color:var(--mu)}
+.gside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gstats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gstats .kpi div{font-size:clamp(18px,2.3vw,26px)}
+.gdays{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px 18px;flex:1}
+.gdays h3{margin:0 0 8px;font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.dr{display:grid;grid-template-columns:46px 1fr 84px;gap:10px;align-items:center;font-size:13px;padding:6px 0;font-variant-numeric:tabular-nums}
+.dr i{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;display:block}
+.dr b{display:block;height:100%;border-radius:99px;background:var(--a3);transition:width .6s ease}
+.dr b.neg{background:var(--bad)}
+.dr em{font-style:normal;text-align:right;font-weight:600}
+@media(max-width:820px){.gwrap{grid-template-columns:1fr}.slide{overflow-y:auto;justify-content:flex-start}}
+@media(max-height:760px){.gcard{padding:14px}.gsvg{max-height:34vh}}
+
 /* ===== BẢNG MỀM MẠI: trên cố định / giữa cuộn / dưới cố định ===== */
 #ttl{font-size:clamp(16px,1.9vw,22px);margin:0;letter-spacing:.2px}
 .sub{color:var(--mu);font-size:11.5px;margin:0;font-style:italic}
@@ -48,14 +79,10 @@ table{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;fo
 td,th{padding:9px 8px;text-align:center;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .25s ease}
 th{background:linear-gradient(180deg,#2a4e52,#1d393c);color:#eaf4f3;font-size:10.5px;font-weight:600;letter-spacing:.45px;text-transform:uppercase;line-height:1.35;white-space:normal;padding:12px 6px;border-bottom:0;border-right:1px solid rgba(255,255,255,.07)}
 th:last-child{border-right:0}
-
-/* khối thông số đầu vào (header cố định) */
 td.band{background:linear-gradient(90deg,#2a4e52,#1d393c);color:#eaf4f3;font-weight:700;text-align:left;padding-left:16px;font-size:11px;letter-spacing:1px;border-bottom:0}
 .hd td.lb{text-align:left;font-weight:600;padding-left:16px;color:var(--tx);background:color-mix(in srgb,var(--a1) 6%,var(--surf))}
 .hd td.vl{background:color-mix(in srgb,var(--a2) 16%,var(--surf));font-weight:700;color:var(--tx)}
 .hd td.sd{color:var(--mu);font-size:12px}
-
-/* thân bảng */
 .tb td{color:var(--tx)}
 .tb tr:hover td:not(.mg){background:color-mix(in srgb,var(--a1) 9%,var(--surf))}
 .tb td.dt{font-weight:600;background:color-mix(in srgb,var(--mu) 9%,var(--surf))}
@@ -70,8 +97,6 @@ td.band{background:linear-gradient(90deg,#2a4e52,#1d393c);color:#eaf4f3;font-wei
 .tb tr.cur td{background:color-mix(in srgb,var(--a2) 11%,var(--surf));border-bottom-color:color-mix(in srgb,var(--a2) 40%,transparent)}
 .tb tr.cur td.dt{box-shadow:inset 4px 0 var(--a2);font-weight:700}
 .tb tr.cur td.mg{background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 10%,var(--surf)),color-mix(in srgb,var(--a1) 4%,var(--surf)))}
-
-/* chân bảng cố định: TỔNG CỘNG → LÃI KÉP */
 .ft tr.tot td{background:linear-gradient(180deg,#2a4e52,#1d393c);color:#fff;font-weight:700;font-size:13.5px;border-bottom:0;padding:12px 8px}
 .ft tr.tot td:first-child{padding-left:16px}
 .ft tr.tot td.up{color:#8dffc8}.ft tr.tot td.dn{color:#ffa6b0}
@@ -116,11 +141,31 @@ nav i.on{background:var(--a1);transform:scale(1.5)}
   <div class="box"><canvas id="c1"></canvas></div>
 </section>
 
-<section class="slide" data-t="Lãi/Lỗ & %">
-  <h2>Lãi/Lỗ thuần & % tăng trưởng</h2>
-  <p class="lead" style="margin-bottom:0">Cột = lãi/lỗ ($), đường = % tăng trưởng.</p>
-  <div class="tools" data-chart="c2"></div>
-  <div class="box"><canvas id="c2"></canvas></div>
+<section class="slide" id="sg" data-t="Tăng trưởng theo tuần">
+  <div class="gtop">
+    <div>
+      <h2>Lãi/Lỗ thuần & % tăng trưởng theo tuần</h2>
+      <p class="lead">Chọn tuần ở góc phải để xem đồng hồ tăng trưởng.</p>
+    </div>
+    <div class="wsel">
+      <button id="wprev" aria-label="Tuần trước">‹</button>
+      <select id="gsel" aria-label="Chọn tuần"></select>
+      <button id="wnext" aria-label="Tuần sau">›</button>
+    </div>
+  </div>
+  <div class="gwrap">
+    <div class="gcard">
+      <h3 id="gtitle">Tăng trưởng thuần</h3>
+      <div id="gsvg"></div>
+      <div class="gnum" id="gnum">0,00%</div>
+      <div class="gsub" id="gsub"></div>
+      <div class="badge n" id="gbadge">—</div>
+    </div>
+    <div class="gside">
+      <div class="gstats" id="gstats"></div>
+      <div class="gdays"><h3>Lãi/Lỗ từng ngày trong tuần ($)</h3><div id="gdays"></div></div>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-t="Mục tiêu theo tuần">
@@ -139,7 +184,7 @@ nav i.on{background:var(--a1);transform:scale(1.5)}
   </div></div>
 </section>
 
-<div class="hint">Cuộn chuột · vuốt · phím ↑ ↓ để chuyển slide · <span id="st">Đang tải dữ liệu…</span></div>
+<div class="hint">Cuộn chuột · vuốt · phím ↑ ↓ chuyển slide · ← → đổi tuần · <span id="st">Đang tải dữ liệu…</span></div>
 
 <script>
 /* ===== CẤU HÌNH ===== */
@@ -271,7 +316,7 @@ $('hd').innerHTML=`<table>${CG}
 ${DATA.inputs.map(r=>`<tr><td class="lb" colspan="2">${esc(r[0])}</td><td class="vl">${esc(r[2])}</td><td></td>${[4,5,6,7,8,9,10].map(i=>`<td class="sd">${esc(r[i])}</td>`).join('')}</tr>`).join('')}
 <tr>${DATA.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></table>`;
 
-/* ===== THÂN BẢNG: chỉ các ngày giao dịch, cột KB1 gộp ô theo tuần ===== */
+/* ===== THÂN BẢNG ===== */
 let curIdx=-1;days.forEach((o,i)=>{if(num(o.c[5])!=null)curIdx=i});
 let skip=0;
 const body=days.map((o,i)=>{
@@ -284,7 +329,7 @@ const body=days.map((o,i)=>{
 }).join('');
 $('tb').innerHTML=`<table>${CG}${body}</table>`;
 
-/* ===== FOOTER CỐ ĐỊNH: TỔNG CỘNG → LÃI KÉP ===== */
+/* ===== FOOTER CỐ ĐỊNH ===== */
 const tot=`<tr class="tot">${T.map((v,i)=>`<td class="${i>5?sg(v):''}">${esc(v)}</td>`).join('')}</tr>`;
 const smRows=DATA.sums.map(r=>{
  const tb=/tb\s*%/i.test(r[0]),mc=/cố định/i.test(r[0]);
@@ -299,22 +344,92 @@ const smRows=DATA.sums.map(r=>{
 $('ft').innerHTML=`<table>${CG}${tot}${smRows}</table>`;
 window.focusLast=()=>{const tb=$('tb'),el=tb.querySelector('tr.cur');if(el)tb.scrollTop=Math.max(0,el.offsetTop-tb.clientHeight/2+el.offsetHeight/2);};
 
+/* ===== DỮ LIỆU THEO TUẦN ===== */
+const wk=[...new Set(R.map(r=>r.w).filter(Boolean))];
+const k1=(num(inp(/kịch bản 1/i))||15)/100,k2=(num(inp(/kịch bản 2/i))||30)/100;
+function weekStats(w){
+ const rows=R.filter(r=>r.w===w),a=rows.filter(r=>r.close!=null);
+ let g=1,has=false;
+ a.forEach(r=>{if(r.pct!=null){g*=1+r.pct/100;has=true}});
+ const kr=rows.find(r=>r.kb1!=null);
+ return{rows,a,pct:has?(g-1)*100:null,pl:a.reduce((s,r)=>s+(r.pl||0),0),end:a.length?a[a.length-1].close:null,kb:kr?kr.kb1:null};
+}
+
+/* ===== ĐỒNG HỒ ===== */
+const GMAX=Math.max(k2*100,1),CX=150,CY=150,RR=108;
+const pt=(a,r)=>[CX+r*Math.cos(a),CY-r*Math.sin(a)];
+(function buildGauge(){
+ const N=14,gap=0.018;let s='<svg viewBox="0 0 300 190" class="gsvg" role="img" aria-label="Đồng hồ tăng trưởng tuần">';
+ s+=`<path d="M ${pt(Math.PI,RR+17).join(' ')} A ${RR+17} ${RR+17} 0 0 1 ${pt(0,RR+17).join(' ')}" fill="none" stroke="var(--line)" stroke-width="2" opacity=".7"/>`;
+ for(let i=0;i<N;i++){
+  const a0=Math.PI-(i/N)*Math.PI-gap,a1=Math.PI-((i+1)/N)*Math.PI+gap,t=i/(N-1);
+  s+=`<path d="M ${pt(a0,RR).join(' ')} A ${RR} ${RR} 0 0 1 ${pt(a1,RR).join(' ')}" fill="none" stroke="hsl(${Math.round(t*130)},72%,54%)" stroke-width="22"/>`;
+ }
+ const fk=Math.min(1,k1*100/GMAX),ak=Math.PI-fk*Math.PI,[x1,y1]=pt(ak,RR+14),[x2,y2]=pt(ak,RR+24),[tx,ty]=pt(ak,RR+36);
+ s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tx)" stroke-width="2"/>`;
+ s+=`<text x="${tx}" y="${ty}" text-anchor="middle" fill="var(--mu)" font-size="11" font-weight="600">KB1 ${f(k1*100).replace(',00','')}%</text>`;
+ s+=`<text x="${CX-RR}" y="${CY+24}" text-anchor="middle" fill="var(--mu)" font-size="11">0%</text>`;
+ s+=`<text x="${CX+RR}" y="${CY+24}" text-anchor="middle" fill="var(--mu)" font-size="11">KB2 ${f(GMAX).replace(',00','')}%</text>`;
+ s+=`<g id="ndl"><polygon points="145,150 155,150 150,62" fill="var(--a2)"/><circle cx="150" cy="150" r="10" fill="var(--surf)" stroke="var(--a2)" stroke-width="3.5"/></g></svg>`;
+ $('gsvg').innerHTML=s;
+ $('gsel').innerHTML=wk.map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join('');
+})();
+let selW=(()=>{const l=act.length?act[act.length-1].w:null;return wk.includes(l)?l:wk[0]})();
+let gObj={n:0};
+function renderGauge(animate){
+ const s=weekStats(selW),v=s.pct,vv=v==null?0:Math.max(0,Math.min(GMAX,v));
+ $('gsel').value=selW;
+ $('gtitle').textContent='Tăng trưởng thuần · '+selW;
+ $('gsub').textContent=s.rows.length?(s.a.length+'/'+s.rows.length+' ngày đã có số dư cuối ngày'):'';
+ const b=$('gbadge');
+ let cls='n',txt='Chưa có dữ liệu';
+ if(v!=null){if(v>=k2*100){cls='g';txt='Đạt KB2'}else if(v>=k1*100){cls='g';txt='Đạt KB1'}else if(v>=0){cls='a';txt='Dưới KB1'}else{cls='r';txt='Lỗ'}}
+ b.className='badge '+cls;b.textContent=txt;
+ const diff=s.end!=null&&s.kb!=null?s.end-s.kb:null;
+ const sgn=n=>n==null?'—':(n>0?'+':'')+f(n);
+ $('gstats').innerHTML=[
+  ['Lãi/Lỗ thuần tuần ($)',s.a.length?sgn(s.pl):'—',s.pl>0?'up':s.pl<0?'dn':''],
+  ['Số dư cuối tuần ($)',s.end!=null?f(s.end):'—',''],
+  ['Mục tiêu KB1 cuối tuần ($)',s.kb!=null?f(s.kb):'—',''],
+  ['Chênh lệch vs KB1 ($)',sgn(diff),diff>0?'up':diff<0?'dn':'']
+ ].map(k=>`<div class="kpi gstat"><small>${k[0]}</small><div class="${k[2]}">${k[1]}</div></div>`).join('');
+ const mx=Math.max(1,...s.rows.map(r=>Math.abs(r.pl||0)));
+ $('gdays').innerHTML=s.rows.map(r=>`<div class="dr"><span>${r.d.slice(0,5)}</span><i><b class="${r.pl<0?'neg':''}" style="width:${r.pl!=null?Math.abs(r.pl)/mx*100:0}%"></b></i><em class="${r.pl>0?'up':r.pl<0?'dn':''}">${r.pl!=null?sgn(r.pl):'—'}</em></div>`).join('');
+ const deg=-90+vv/GMAX*180,target=v==null?0:v;
+ gsap.killTweensOf(gObj);
+ const nd=document.getElementById('ndl');
+ const fmt=n=>(n>0?'+':'')+f(n)+'%';
+ const color=v==null?'var(--mu)':v<0?'var(--bad)':'var(--tx)';
+ $('gnum').style.color=color;
+ if(animate){
+  gsap.to(nd,{rotation:deg,svgOrigin:'150 150',duration:1.2,ease:'power3.out'});
+  gsap.to(gObj,{n:target,duration:1.2,ease:'power3.out',onUpdate(){$('gnum').textContent=fmt(gObj.n)}});
+ }else{
+  gsap.set(nd,{rotation:deg,svgOrigin:'150 150'});gObj.n=target;$('gnum').textContent=fmt(target);
+ }
+}
+function stepWeek(d){
+ const i=wk.indexOf(selW),n=Math.max(0,Math.min(wk.length-1,i+d));
+ if(n!==i){selW=wk[n];renderGauge(true);}
+}
+$('wprev').onclick=()=>stepWeek(-1);
+$('wnext').onclick=()=>stepWeek(1);
+$('gsel').onchange=e=>{selW=e.target.value;renderGauge(true);e.target.blur();};
+renderGauge(false);
+
 /* ===== BIỂU ĐỒ ===== */
 const css=getComputedStyle(document.documentElement);
 const col=n=>css.getPropertyValue(n).trim();
 Chart.defaults.font.family='Inter,Segoe UI,system-ui,sans-serif';
 const TYPES={line:'Đường',bar:'Cột',area:'Vùng',step:'Bậc thang',radar:'Radar',mixed:'Cột + Đường'};
 const labels1=act.map(r=>r.d.slice(0,5));
-const wk=[...new Set(R.map(r=>r.w))];
 const KB1=wk.map(w=>{const r=R.find(x=>x.w===w&&x.kb1!=null);return r?r.kb1:null});
-const k1=(num(inp(/kịch bản 1/i))||15)/100,k2=(num(inp(/kịch bản 2/i))||30)/100;
 const first=KB1.find(v=>v!=null);
 const baseCap=first?first/(1+k1):lastBal;
 const KB2=wk.map((_,i)=>+(baseCap*Math.pow(1+k2,i+1)).toFixed(2));
 const wkAct=wk.map(w=>{const a=act.filter(r=>r.w===w);return a.length?a[a.length-1].close:null});
 const cfg={
  c1:{labels:labels1,sets:()=>[{label:'Số dư cuối ngày ($)',data:act.map(r=>r.close),c:'--a1'},{label:'Vốn đầu ngày ($)',data:act.map(r=>r.open),c:'--a2'}],types:['line','bar','area','step','radar','mixed']},
- c2:{labels:labels1,sets:()=>[{label:'Lãi/Lỗ ($)',data:act.map(r=>r.pl),c:'--a3'},{label:'% tăng trưởng',data:act.map(r=>r.pct),c:'--a2',y:'y1'}],types:['mixed','bar','line','area','radar']},
  c3:{labels:wk,sets:()=>[{label:'Mục tiêu KB1',data:KB1,c:'--a1'},{label:'Mục tiêu KB2',data:KB2,c:'--a2'},{label:'Thực tế ($)',data:wkAct,c:'--a3'}],types:['line','area','bar','step','radar']}
 };
 const charts={};
@@ -329,7 +444,7 @@ function build(id,type){
   if(type==='mixed'&&i>0){o.type='line';o.backgroundColor=c;}
   if(base==='bar'){o.borderRadius=8;o.borderWidth=0;}
   return o;});
- const sc=base==='radar'?{r:{grid:{color:gr},angleLines:{color:gr},ticks:{display:false},pointLabels:{color:tx}}}:{x:{grid:{display:false},ticks:{color:tx}},y:{grid:{color:gr},ticks:{color:tx}},...(id==='c2'?{y1:{position:'right',grid:{display:false},ticks:{color:tx,callback:v=>v+'%'}}}:{})};
+ const sc=base==='radar'?{r:{grid:{color:gr},angleLines:{color:gr},ticks:{display:false},pointLabels:{color:tx}}}:{x:{grid:{display:false},ticks:{color:tx}},y:{grid:{color:gr},ticks:{color:tx}}};
  charts[id]=new Chart($(id),{type:base,data:{labels:k.labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:{duration:900,easing:'easeOutQuart'},plugins:{legend:{labels:{color:tx,usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+f(c.parsed.y??c.parsed.r)}}},scales:sc}});
 }
 document.querySelectorAll('.tools').forEach(t=>{
@@ -356,8 +471,9 @@ function go(n){
   from.classList.remove('on');gsap.set(from,{clearProps:'all'});
   to.classList.add('on');
   if(to.classList.contains('tbl'))focusLast();
+  if(to.id==='sg'){gsap.set('#ndl',{rotation:-90,svgOrigin:'150 150'});gObj.n=0;$('gnum').textContent='0,00%';setTimeout(()=>renderGauge(true),350);}
   gsap.fromTo(to,{opacity:0,y:70*dir},{opacity:1,y:0,duration:.8,ease:'power3.out'});
-  gsap.from(to.querySelectorAll('h1,h2,.lead,.kpi,.tools,.box,.sub,.tw'),{opacity:0,y:30,duration:.7,stagger:.09,ease:'power3.out',delay:.1,onComplete(){busy=false}});
+  gsap.from(to.querySelectorAll('h1,h2,.lead,.kpi,.tools,.box,.sub,.tw,.wsel,.gcard,.gdays'),{opacity:0,y:30,duration:.7,stagger:.09,ease:'power3.out',delay:.1,onComplete(){busy=false}});
   Object.values(charts).forEach(c=>c.resize());
  }});
 }
@@ -368,9 +484,14 @@ addEventListener('wheel',e=>{
  e.preventDefault();acc+=e.deltaY;clearTimeout(tm);tm=setTimeout(()=>acc=0,150);
  if(Math.abs(acc)>40){go(cur+(acc>0?1:-1));acc=0;}
 },{passive:false});
-addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowUp','PageUp'].includes(e.key))go(cur-1);});
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(['ArrowDown','PageDown',' '].includes(e.key))go(cur+1);
+ if(['ArrowUp','PageUp'].includes(e.key))go(cur-1);
+ if(S[cur].id==='sg'){if(e.key==='ArrowLeft')stepWeek(-1);if(e.key==='ArrowRight')stepWeek(1);}
+});
 let y0;addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
-addEventListener('touchend',e=>{if(e.target.closest('.scroll'))return;const dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)>50)go(cur+(dy>0?1:-1));},{passive:true});
+addEventListener('touchend',e=>{if(e.target.closest('.scroll,.wsel'))return;const dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)>50)go(cur+(dy>0?1:-1));},{passive:true});
 mark();
 gsap.from('.slide.on h1,.slide.on .lead,.slide.on .kpi',{opacity:0,y:40,duration:1,stagger:.1,ease:'power3.out'});
 }
