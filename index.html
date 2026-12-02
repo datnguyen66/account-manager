@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quản lý số dư – Mr Hoàng</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0b1020;--surf:#131a2e;--line:#242d48;--tx:#eef1fb;--mu:#8e98b8;--a1:#4f8cff;--a2:#f5b942;--a3:#3ddc97;--bad:#ff6b7a;color-scheme:dark;box-sizing:border-box}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f6fc;--surf:#fff;--line:#dde2f0;--tx:#141a2e;--mu:#5d6788;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f4f6fc;--surf:#fff;--line:#dde2f0;--tx:#141a2e;--mu:#5d6788;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--tx);font-family:"Inter","Segoe UI",system-ui,sans-serif}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;background:linear-gradient(var(--bg),transparent)}
+.brand{font-weight:700;letter-spacing:.3px}.brand span{color:var(--a1)}
+.bal{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:14px}
+.bal b{font-size:18px;color:var(--a3);font-variant-numeric:tabular-nums}
+.bal small{color:var(--mu)}
+#theme{background:none;border:1px solid var(--line);color:var(--tx);border-radius:999px;width:34px;height:34px;cursor:pointer}
+.slide{position:absolute;inset:0;padding:84px 5vw 70px;display:none;flex-direction:column;justify-content:center;max-width:1200px;margin:0 auto}
+.slide.on{display:flex}
+h1{font-size:clamp(34px,6vw,72px);line-height:1.05;margin:0 0 14px;letter-spacing:-1.5px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(22px,3.2vw,36px);margin:0 0 6px}
+p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi small{color:var(--mu);font-size:13px}.kpi div{font-size:clamp(22px,3vw,32px);font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.up{color:var(--a3)}.dn{color:var(--bad)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tools button{background:var(--surf);color:var(--mu);border:1px solid var(--line);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+.tools button.act{background:var(--a1);color:#fff;border-color:var(--a1)}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px;height:min(56vh,480px);position:relative}
+.scroll{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:16px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{position:sticky;top:0;background:var(--surf);color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+tfoot td{font-weight:700;background:var(--bg)}
+nav{position:fixed;right:2.2vw;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
+nav i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s}
+nav i.on{background:var(--a1);transform:scale(1.5)}
+.hint{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:var(--mu);font-size:12px;z-index:20}
+@media(max-width:640px){.bal small{display:none}.slide{padding-top:76px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Quản lý số dư · <span>Mr Hoàng</span></div>
+  <div class="bal"><small>Số dư hiện tại</small><b id="hb">$0</b></div>
+  <button id="theme" aria-label="Đổi giao diện">◐</button>
+</header>
+<nav id="dots"></nav>
+
+<section class="slide on" data-t="Tổng quan">
+  <h1>Số dư tài khoản<br><em>Mr Hoàng</em></h1>
+  <p class="lead">Theo dõi kết quả thực tế theo ngày, so với mục tiêu Kịch bản 1 (15%/tuần) và Kịch bản 2 (30%/tuần).</p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="slide" data-t="Số dư theo ngày">
+  <h2>Số dư cuối ngày thực tế</h2>
+  <p class="lead" style="margin-bottom:0">Chọn dạng biểu đồ bạn thích:</p>
+  <div class="tools" data-chart="c1"></div>
+  <div class="box"><canvas id="c1"></canvas></div>
+</section>
+
+<section class="slide" data-t="Lãi/Lỗ & %">
+  <h2>Lãi/Lỗ thuần & % tăng trưởng</h2>
+  <p class="lead" style="margin-bottom:0">Cột = lãi/lỗ ($), đường = % tăng trưởng.</p>
+  <div class="tools" data-chart="c2"></div>
+  <div class="box"><canvas id="c2"></canvas></div>
+</section>
+
+<section class="slide" data-t="Mục tiêu 12 tuần">
+  <h2>Lộ trình mục tiêu 12 tuần</h2>
+  <p class="lead" style="margin-bottom:0">Mục tiêu KB1 (15%/tuần) và KB2 (30%/tuần) so với số dư thực tế.</p>
+  <div class="tools" data-chart="c3"></div>
+  <div class="box"><canvas id="c3"></canvas></div>
+</section>
+
+<section class="slide" data-t="Bảng chi tiết">
+  <h2>Bảng số liệu chi tiết</h2>
+  <p class="lead" style="margin-bottom:12px">Dữ liệu từ file Bang_Tinh_Lai_Kep-v23 (sheet Theo_Doi_Thuc_Te).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Ngày</th><th>Tuần</th><th>Vốn đầu ngày</th><th>Nạp/Rút</th><th>Vốn tính lãi</th><th>Số dư cuối ngày</th><th>Lãi/Lỗ</th><th>% TT</th><th>Mục tiêu KB1</th><th>Chênh lệch</th></tr></thead>
+    <tbody id="tb"></tbody>
+    <tfoot><tr><td colspan="2">Tổng (60 ngày GD)</td><td>2.600</td><td>+2.600</td><td>5.200</td><td>5.580</td><td>+380,30</td><td>+7,31%</td><td>27.821,30</td><td class="dn">-27.821,30</td></tr></tfoot>
+  </table></div>
+</section>
+
+<div class="hint">Cuộn chuột · vuốt · phím ↑ ↓ để chuyển slide</div>
+
+<script>
+/* ===== DỮ LIỆU (từ Google Sheet) — sửa tại đây khi có số mới ===== */
+const D=[
+ {d:'30/11/2026',w:1,open:2600,flow:2600,base:5200,close:5385,pl:185,pct:3.56,kb1:5980,diff:-595},
+ {d:'01/12/2026',w:1,open:5385,flow:0,base:5385,close:5525,pl:140,pct:2.60,kb1:null,diff:-455},
+ {d:'02/12/2026',w:1,open:5525,flow:0,base:5525,close:5580,pl:55,pct:1.00,kb1:null,diff:-399.7},
+ {d:'03/12/2026',w:1,open:5580.3,flow:0,base:5580.3},
+ {d:'04/12/2026',w:1,open:5580.3,flow:0,base:5580.3},
+ {d:'07/12/2026',w:2,open:5580.3,flow:0,base:5580.3,kb1:6877},
+ {d:'08/12/2026',w:2,open:5580.3,flow:0,base:5580.3},
+ {d:'09/12/2026',w:2,open:5580.3,flow:0,base:5580.3},
+ {d:'10/12/2026',w:2,open:5580.3,flow:0,base:5580.3},
+ {d:'11/12/2026',w:2,open:5580.3,flow:0,base:5580.3}];
+const KB1=[5980,6877,7908.55,9094.83,10459.06,12027.92,13832.10,15906.92,18292.96,21036.90,24192.44,27821.30];
+const KB2=KB1.map((_,i)=>+(5200*Math.pow(1.3,i+1)).toFixed(2)); // 30%/tuần trên vốn tính lãi 5.200
+const act=D.filter(r=>r.close!=null);
+const f=(n,s)=>n==null?'':(s&&n>0?'+':'')+n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const lastBal=act[act.length-1].close;
+
+/* Header + KPI */
+document.getElementById('hb').textContent='$'+f(lastBal);
+const kp=[['Vốn gốc','$'+f(2600)],['Số dư hiện tại','$'+f(lastBal)],['Lãi/Lỗ thuần',f(380.30,1),'up'],['ROI thuần','+7,31%','up'],['TB %/ngày','+2,39%','up'],['Mục tiêu tuần 1','$'+f(5980)]];
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi"><small>${k[0]}</small><div class="${k[2]||''}">${k[1]}</div></div>`).join('');
+
+/* Bảng */
+document.getElementById('tb').innerHTML=D.map(r=>`<tr><td>${r.d}</td><td>Tuần ${r.w}</td><td>${f(r.open)}</td><td>${r.flow?f(r.flow,1):''}</td><td>${f(r.base)}</td><td>${f(r.close)}</td><td class="${r.pl>0?'up':''}">${f(r.pl,1)}</td><td class="${r.pct>0?'up':''}">${r.pct!=null?'+'+String(r.pct).replace('.',',')+'%':''}</td><td>${f(r.kb1)}</td><td class="${r.diff<0?'dn':''}">${f(r.diff)}</td></tr>`).join('');
+
+/* ===== BIỂU ĐỒ ===== */
+const css=getComputedStyle(document.documentElement);
+const col=n=>css.getPropertyValue(n).trim();
+Chart.defaults.font.family='Inter,Segoe UI,system-ui,sans-serif';
+const TYPES={line:'Đường',bar:'Cột',area:'Vùng',step:'Bậc thang',radar:'Radar',mixed:'Cột + Đường'};
+const labels1=act.map(r=>r.d.slice(0,5));
+const wl=KB1.map((_,i)=>'Tuần '+(i+1));
+const cfg={
+ c1:{labels:labels1,sets:()=>[{label:'Số dư cuối ngày ($)',data:act.map(r=>r.close),c:'--a1'},{label:'Vốn đầu ngày ($)',data:act.map(r=>r.open),c:'--a2'}],types:['line','bar','area','step','radar','mixed']},
+ c2:{labels:labels1,sets:()=>[{label:'Lãi/Lỗ ($)',data:act.map(r=>r.pl),c:'--a3'},{label:'% tăng trưởng',data:act.map(r=>r.pct),c:'--a2',y:'y1'}],types:['mixed','bar','line','area','radar']},
+ c3:{labels:wl,sets:()=>[{label:'Mục tiêu KB1 (15%/tuần)',data:KB1,c:'--a1'},{label:'Mục tiêu KB2 (30%/tuần)',data:KB2,c:'--a2'},{label:'Thực tế ($)',data:[lastBal],c:'--a3'}],types:['line','area','bar','step','radar']}
+};
+const charts={};
+function build(id,type){
+ const k=cfg[id],tx=col('--mu'),gr=col('--line');
+ if(charts[id])charts[id].destroy();
+ const base=type==='area'||type==='step'?'line':type==='mixed'?'bar':type;
+ const ds=k.sets().map((s,i)=>{
+  const c=col(s.c);
+  const o={label:s.label,data:s.data,borderColor:c,backgroundColor:base==='bar'?c+'cc':c+'33',borderWidth:2.5,tension:.35,pointRadius:base==='line'?4:3,fill:type==='area',yAxisID:s.y||'y'};
+  if(type==='step')o.stepped=true;
+  if(type==='mixed'&&i>0){o.type='line';o.backgroundColor=c;}
+  if(base==='bar'){o.borderRadius=8;o.borderWidth=0;}
+  return o;});
+ const sc=base==='radar'?{r:{grid:{color:gr},angleLines:{color:gr},ticks:{display:false},pointLabels:{color:tx}}}:{x:{grid:{display:false},ticks:{color:tx}},y:{grid:{color:gr},ticks:{color:tx}},...(id==='c2'?{y1:{position:'right',grid:{display:false},ticks:{color:tx,callback:v=>v+'%'}}}:{})};
+ charts[id]=new Chart(document.getElementById(id),{type:base,data:{labels:k.labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:{duration:900,easing:'easeOutQuart'},plugins:{legend:{labels:{color:tx,usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+f(c.parsed.y??c.parsed.r)}}},scales:sc}});
+}
+document.querySelectorAll('.tools').forEach(t=>{
+ const id=t.dataset.chart,k=cfg[id];
+ t.innerHTML=k.types.map((ty,i)=>`<button class="${i?'':'act'}" data-t="${ty}">${TYPES[ty]}</button>`).join('');
+ t.onclick=e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.classList.remove('act'));b.classList.add('act');build(id,b.dataset.t);};
+ build(id,k.types[0]);
+});
+document.getElementById('theme').onclick=()=>{
+ const r=document.documentElement,dark=getComputedStyle(r).colorScheme==='dark';
+ r.dataset.theme=dark?'light':'dark';
+ document.querySelectorAll('.tools').forEach(t=>build(t.dataset.chart,t.querySelector('.act').dataset.t));
+};
+
+/* ===== SLIDESHOW + GSAP ===== */
+const S=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
+S.forEach((s,i)=>{const d=document.createElement('i');d.title=s.dataset.t;d.onclick=()=>go(i);dots.appendChild(d);});
+let cur=0,busy=false;
+function mark(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));}
+function go(n){
+ if(busy||n===cur||n<0||n>=S.length)return;
+ busy=true;const dir=n>cur?1:-1,from=S[cur],to=S[n];cur=n;mark();
+ gsap.to(from,{opacity:0,y:-60*dir,duration:.5,ease:'power2.in',onComplete(){
+  from.classList.remove('on');gsap.set(from,{clearProps:'all'});
+  to.classList.add('on');
+  gsap.fromTo(to,{opacity:0,y:70*dir},{opacity:1,y:0,duration:.8,ease:'power3.out'});
+  gsap.from(to.querySelectorAll('h1,h2,.lead,.kpi,.tools,.box,.scroll'),{opacity:0,y:30,duration:.7,stagger:.09,ease:'power3.out',delay:.1,onComplete(){busy=false}});
+  Object.values(charts).forEach(c=>c.resize());
+ }});
+}
+let acc=0,tm;
+addEventListener('wheel',e=>{
+ const sc=e.target.closest('.scroll');
+ if(sc){const atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1,atTop=sc.scrollTop<=0;if((e.deltaY>0&&!atEnd)||(e.deltaY<0&&!atTop))return;}
+ e.preventDefault();acc+=e.deltaY;clearTimeout(tm);tm=setTimeout(()=>acc=0,150);
+ if(Math.abs(acc)>40){go(cur+(acc>0?1:-1));acc=0;}
+},{passive:false});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowUp','PageUp'].includes(e.key))go(cur-1);});
+let y0;addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
+addEventListener('touchend',e=>{if(e.target.closest('.scroll'))return;const dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)>50)go(cur+(dy>0?1:-1));},{passive:true});
+mark();
+gsap.from('.slide.on h1,.slide.on .lead,.slide.on .kpi',{opacity:0,y:40,duration:1,stagger:.1,ease:'power3.out'});
+</script>
+</body>
+</html>
