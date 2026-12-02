@@ -88,7 +88,7 @@ p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0
 .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--mu) 14%,transparent);color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip.up{background:color-mix(in srgb,var(--a3) 16%,transparent);color:var(--a3)}
 .chip.dn{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.chip.in{background:color-mix(in srgb,var(--a1) 16%,transparent);color:var(--a1)}
+.chip.ci{background:color-mix(in srgb,var(--a1) 16%,transparent);color:var(--a1)}
 .chip.go{background:color-mix(in srgb,var(--a2) 18%,transparent);color:var(--a2)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .mini div{background:color-mix(in srgb,var(--bg) 55%,var(--surf));border-radius:14px;padding:10px 12px;min-width:0}
@@ -141,21 +141,56 @@ p.lead{color:var(--mu);max-width:560px;font-size:17px;line-height:1.6;margin:0 0
 .dy.cur .wd{background:var(--a2);color:#2b1d00}
 .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:var(--a2);color:#2b1d00;vertical-align:1px}
 .wf{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 20px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);background:color-mix(in srgb,var(--bg) 35%,var(--surf))}
+.endcue{text-align:center;color:var(--mu);font-size:12px;padding:6px 0 4px;opacity:.75}
 .empty{text-align:center;color:var(--mu);padding:40px 0;font-size:14px}
+.flow{font-weight:700;font-size:13px}.flow.fin{color:var(--a1)}.flow.fout{color:var(--bad)}
 #rawv[hidden],#cardv[hidden]{display:none!important}
 @media(max-width:1100px){.dwrap{grid-template-columns:250px minmax(0,1fr)}.dlist{--gc:100px repeat(7,minmax(0,1fr)) minmax(0,1fr)}.dy{font-size:12.5px;gap:8px}.dcols{gap:8px}}
 @media(max-width:900px){
- .slide.tbl{overflow:hidden;padding-top:66px}
- .dwrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px}
- .dside{flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
- .dside .card{min-width:260px;scroll-snap-align:start}
+ /* ---- Điện thoại: 1 vùng cuộn tự nhiên như trang web ---- */
+ .slide.tbl{overflow:hidden;padding:60px 0 0;gap:8px}
+ .dtop{padding:0 16px;flex-wrap:nowrap;align-items:center}
+ .sub,.eyebrow,.seg{display:none}
+ #ttl{font-size:18px;letter-spacing:-.3px;line-height:1.25}
+ #rawv,#rawv[hidden]{display:none!important}
+ #cardv,#cardv[hidden]{display:block!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 0 calc(70px + env(safe-area-inset-bottom,0px));min-height:0;flex:1}
+ .dside{flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:2px 16px 4px;gap:10px;scroll-padding:0 16px}
+ .dside .card{min-width:82%;max-width:82%;padding:14px 16px;scroll-snap-align:start;border-radius:18px}
+ .hero .big{font-size:28px}.hero .chips{margin-top:6px}
+ .mini{margin-top:10px;gap:6px}.mini div{padding:8px 10px}.mini b{font-size:14px}
+ .kv{padding:7px 0;font-size:12.5px}
+ .dmain{display:block}
+ .dbar{position:sticky;top:0;z-index:5;padding:10px 16px 8px;background:linear-gradient(var(--bg) 82%,transparent);flex-wrap:nowrap;gap:8px}
+ .wtabs button,.tgl{padding:7px 13px;font-size:12.5px}
+ .dlist{overflow:visible;padding:0 12px}
  .dcols{display:none}
- .dy{grid-template-columns:1fr 1fr;gap:6px 14px;padding:14px 16px}
- .dy .dd{grid-column:1/-1;margin-bottom:4px}
- .dy>div:not(.dd){display:flex;justify-content:space-between;gap:8px;font-size:13px}
- .dy>div:not(.dd)::before{content:attr(data-l);color:var(--mu);font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .pc{flex-direction:row;align-items:center}
+ .wg{border-radius:20px;margin-bottom:12px}
+ .wh{padding:13px 14px;gap:8px 10px}.wh .wn{font-size:15px}
+ .wprog{order:5;min-width:100%}
+ .wf{justify-content:flex-start;padding:10px 14px}
+ /* thẻ ngày */
+ .dy{grid-template-columns:1fr 1fr;gap:6px;padding:14px;align-items:stretch}
+ .dy>div:nth-child(1){order:0}
+ .dy>div:nth-child(5){order:1}
+ .dy>div:nth-child(6){order:2}.dy>div:nth-child(7){order:3}
+ .dy>div:nth-child(2){order:4}.dy>div:nth-child(3){order:5}
+ .dy>div:nth-child(4){order:6}.dy>div:nth-child(9){order:7}
+ .dy>div:nth-child(8){order:8;grid-column:1/-1}
+ .dy .dd{align-self:center}
+ .dy .bal2{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;font-size:19px;letter-spacing:-.3px}
+ .dy .bal2::before{content:attr(data-l);font-size:10.5px;font-weight:500;color:var(--mu);letter-spacing:0}
+ .dy>div:not(.dd):not(.bal2){display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;padding:8px 10px;border-radius:11px;background:color-mix(in srgb,var(--bg) 45%,var(--surf))}
+ .dy>div:not(.dd):not(.bal2)::before{content:attr(data-l);color:var(--mu);font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dy>div:nth-child(6),.dy>div:nth-child(7){font-weight:700}
+ .pc{flex-direction:row;align-items:center;gap:6px}.pc i{width:34px}
+ .dy.fut{padding:10px 14px}
+ .dy.fut>div:not(.dd){display:none!important}
+ .dd .wd{width:38px;height:38px}
+ .pc i{display:none}
+ body .hint{font-size:0;width:auto;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+ body .hint #st{font-size:10px}
 }
+@media(max-width:640px){.brand{font-size:14px}.bal{padding:5px 12px}.bal b{font-size:16px}}
 .tw{flex:1;min-height:0;overflow-x:auto;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:22px;background:var(--surf);box-shadow:0 24px 60px -24px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.08)}
 .in{min-width:1080px;height:100%;display:flex;flex-direction:column}
 .hd,.ft{flex:none;position:relative;z-index:2}
@@ -254,10 +289,10 @@ nav i.on{background:var(--a1);transform:scale(1.5)}
     <div><p class="eyebrow">Nhật ký giao dịch</p><h2 id="ttl"></h2><p class="sub" id="sub"></p></div>
     <div class="seg" id="vseg"><span class="pill"></span><button class="act" data-v="card">Dạng thẻ</button><button data-v="raw">Bảng gốc</button></div>
   </div>
-  <div class="dwrap" id="cardv">
+  <div class="dwrap scroll" id="cardv">
     <aside class="dside scroll" id="dside"></aside>
     <div class="dmain">
-      <div class="dbar"><div class="wtabs" id="wtabs"></div><button class="tgl" id="onlyAct">Ẩn ngày chưa có số liệu</button></div>
+      <div class="dbar"><div class="wtabs" id="wtabs"></div><button class="tgl" id="onlyAct">Ẩn ngày trống</button></div>
       <div class="dlist scroll" id="dlist"></div>
     </div>
   </div>
@@ -409,7 +444,7 @@ $('kpis').innerHTML=kp.map(k=>`<div class="kpi"><small>${k[0]}</small><div class
 /* ===== BẢNG: HEADER CỐ ĐỊNH (dòng 1–10) ===== */
 const CG='<colgroup>'+[9,8,9,8,9,10,10,9,9,9.5,9.5].map(w=>`<col style="width:${w}%">`).join('')+'</colgroup>';
 const nice=t=>{t=String(t||'').toLocaleLowerCase('vi-VN');return t.charAt(0).toLocaleUpperCase('vi-VN')+t.slice(1)};
-$('ttl').textContent=/[a-zà-ỹ]/.test(DATA.title)?DATA.title:nice(DATA.title);$('sub').textContent=DATA.sub||'';
+$('ttl').textContent=DATA.title===DATA.title.toLocaleUpperCase('vi-VN')?nice(DATA.title):DATA.title;$('sub').textContent=DATA.sub||'';
 $('hd').innerHTML=`<table>${CG}
 <tr><td class="band" colspan="3">THÔNG SỐ ĐẦU VÀO</td><td colspan="8" style="border-color:transparent"></td></tr>
 ${DATA.inputs.map(r=>`<tr><td class="lb" colspan="2">${esc(r[0])}</td><td class="vl">${esc(r[2])}</td><td></td>${[4,5,6,7,8,9,10].map(i=>`<td class="sd">${esc(r[i])}</td>`).join('')}</tr>`).join('')}
@@ -475,6 +510,7 @@ const nilS='<span class="nil">—</span>';
 let fW='all',onlyA=false;
 function renderList(){
  const L=['',H[2],H[3],H[4],H[5],H[6],H[7],H[8],H[10]];
+ const M=['','Vốn đầu ngày','Nạp / Rút','Vốn tính lãi','Số dư cuối ngày','Lãi/Lỗ thuần','% tăng trưởng',H[8]||'$$$ theo ngày','So với KB1'];
  const cols=`<div class="dcols">${['Ngày',...L.slice(1)].map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
  const groups=wk.filter(w=>fW==='all'||w===fW).map(w=>{
   const s=weekStats(w),idx=[];
@@ -484,14 +520,14 @@ function renderList(){
    const pcw=pc==null?0:Math.min(100,Math.abs(pc)/pMax*100);
    return `<div class="dy ${fut?'fut':''} ${i===curIdx?'cur':''}">
     <div class="dd"><span class="wd">${wday(c[0])}</span><div><b>${esc(c[0].slice(0,5))}${i===curIdx?'<span class="tag">Mới nhất</span>':''}</b><small>${fut?'Chờ cập nhật':esc(c[0].slice(6))}</small></div></div>
-    <div class="mu" data-l="${esc(L[1])}">${num(c[2])!=null?f(num(c[2])):nilS}</div>
-    <div data-l="${esc(L[2])}">${dep?`<span class="chip ${dep>0?'in':'dn'}">${dep>0?'Nạp':'Rút'} ${sgnN(dep)}</span>`:nilS}</div>
-    <div data-l="${esc(L[3])}">${num(c[4])!=null?f(num(c[4])):nilS}</div>
-    <div class="bal2" data-l="${esc(L[4])}">${fut?nilS:f(cl)}</div>
-    <div class="${cls(pl)}" data-l="${esc(L[5])}">${pl!=null?sgnN(pl):nilS}</div>
-    <div data-l="${esc(L[6])}">${pc!=null?`<span class="pc"><span class="${cls(pc)}">${sgnN(pc)}%</span><i><b class="${pc<0?'neg':''}" style="width:${pcw}%"></b></i></span>`:nilS}</div>
-    <div class="mu" data-l="${esc(L[7])}">${c[8]?esc(c[8]):nilS}</div>
-    <div class="${cls(df)}" data-l="${esc(L[8])}">${df!=null?sgnN(df):nilS}</div>
+    <div class="mu" data-l="${esc(M[1])}">${num(c[2])!=null?f(num(c[2])):nilS}</div>
+    <div data-l="${esc(M[2])}">${dep?`<span class="flow ${dep>0?'fin':'fout'}" title="${dep>0?'Nạp vốn':'Rút vốn'}">${dep>0?'↓':'↑'} ${sgnN(dep)}</span>`:nilS}</div>
+    <div data-l="${esc(M[3])}">${num(c[4])!=null?f(num(c[4])):nilS}</div>
+    <div class="bal2" data-l="${esc(M[4])}">${fut?nilS:f(cl)}</div>
+    <div class="${cls(pl)}" data-l="${esc(M[5])}">${pl!=null?sgnN(pl):nilS}</div>
+    <div data-l="${esc(M[6])}">${pc!=null?`<span class="pc"><span class="${cls(pc)}">${sgnN(pc)}%</span><i><b class="${pc<0?'neg':''}" style="width:${pcw}%"></b></i></span>`:nilS}</div>
+    <div class="mu" data-l="${esc(M[7])}">${c[8]?esc(c[8]):nilS}</div>
+    <div class="${cls(df)}" data-l="${esc(M[8])}">${df!=null?sgnN(df):nilS}</div>
    </div>`;}).join('');
   const prog=s.pct==null?0:Math.min(100,Math.abs(s.pct)/(k1*100)*100);
   const first=days[idx[0]]?.c[0]?.slice(0,5)||'',last=days[idx[idx.length-1]]?.c[0]?.slice(0,5)||'';
@@ -503,7 +539,7 @@ function renderList(){
    <div class="wb">${rows||'<div class="empty">Chưa có ngày nào có số liệu</div>'}
     <div class="wf">${s.a.length?`<span class="chip ${cls(s.pl)}">Lãi/Lỗ tuần ${sgnN(s.pl)}</span>`:''}${s.end!=null?`<span class="chip">Cuối tuần $${f(s.end)}</span>`:''}${s.kb!=null?`<span class="chip go">Mục tiêu KB1 $${f(s.kb)}</span>`:''}${diff!=null?`<span class="chip ${cls(diff)}">Chênh lệch ${sgnN(diff)}</span>`:''}</div></div>
   </section>`;}).join('');
- $('dlist').innerHTML=cols+(groups||'<div class="empty">Không có dữ liệu</div>');
+ $('dlist').innerHTML=cols+(groups||'<div class="empty">Không có dữ liệu</div>')+'<div class="endcue">Hết danh sách · vuốt / cuộn thêm một lần nữa để sang trang tiếp ↓</div>';
  requestAnimationFrame(()=>$('dlist').querySelectorAll('.wprog b').forEach(b=>b.style.width=b.dataset.w+'%'));
  $('dlist').querySelectorAll('.wh').forEach(hh=>hh.onclick=()=>{
   const g=hh.parentNode,wb=g.querySelector('.wb'),cl=!g.classList.contains('cl');
@@ -530,7 +566,8 @@ window.focusLast=()=>{
  movePill();
  const tb=$('tb'),el=tb.querySelector('tr.cur');if(el)tb.scrollTop=Math.max(0,el.offsetTop-tb.clientHeight/2+el.offsetHeight/2);
  const dl=$('dlist'),d=dl.querySelector('.dy.cur');
- if(d){const top=d.getBoundingClientRect().top-dl.getBoundingClientRect().top+dl.scrollTop;dl.style.scrollBehavior='auto';dl.scrollTop=Math.max(0,top-dl.clientHeight/2+d.offsetHeight/2);}
+ const sc=dl.scrollHeight>dl.clientHeight+1?dl:$('cardv');
+ if(d){const top=d.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop;sc.style.scrollBehavior='auto';sc.scrollTop=Math.max(0,top-sc.clientHeight/2+d.offsetHeight/2);}
  dl.querySelectorAll('.wprog b').forEach(b=>{b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=b.dataset.w+'%'))});
 };
 
@@ -655,16 +692,23 @@ function go(n){
   if(to.classList.contains('tbl'))focusLast();
   if(to.id==='sg'){gsap.set('#ndl',{rotation:-90,svgOrigin:'150 150'});gObj.n=0;$('gnum').textContent='0,00%';setTimeout(()=>renderGauge(true),350);}
   gsap.fromTo(to,{opacity:0,y:70*dir},{opacity:1,y:0,duration:.8,ease:'power3.out'});
-  gsap.from(to.querySelectorAll('h1,h2,.lead,.kpi,.tools,.box,.sub,.tw,.wsel,.gcard,.gdays'),{opacity:0,y:30,duration:.7,stagger:.09,ease:'power3.out',delay:.1,onComplete(){busy=false}});
+  gsap.from(to.querySelectorAll(to.classList.contains('tbl')?'.dtop>div,.dside .card,.dbar,.dlist .wg':'h1,h2,.lead,.kpi,.tools,.box,.wsel,.gcard,.gdays'),{opacity:0,y:30,duration:.7,stagger:.09,ease:'power3.out',delay:.1,onComplete(){busy=false}});
   Object.values(charts).forEach(c=>c.resize());
  }});
 }
 let acc=0,tm;
+/* Chống trôi trang: khi đang cuộn trong danh sách, phải dừng ở đầu/cuối rồi mới chuyển trang */
+let lastIn=0;
+addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('scroll'))lastIn=Date.now();},true);
+const canScroll=el=>el&&/auto|scroll/.test(getComputedStyle(el).overflowY)&&el.scrollHeight>el.clientHeight+1;
 addEventListener('wheel',e=>{
- const sc=e.target.closest('.scroll');
- if(sc){const atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1,atTop=sc.scrollTop<=0;if((e.deltaY>0&&!atEnd)||(e.deltaY<0&&!atTop))return;}
- e.preventDefault();acc+=e.deltaY;clearTimeout(tm);tm=setTimeout(()=>acc=0,150);
- if(Math.abs(acc)>40){go(cur+(acc>0?1:-1));acc=0;}
+ let sc=e.target.closest('.scroll');while(sc&&!canScroll(sc))sc=sc.parentElement&&sc.parentElement.closest('.scroll');
+ if(sc){const atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2,atTop=sc.scrollTop<=1;
+  if((e.deltaY>0&&!atEnd)||(e.deltaY<0&&!atTop))return;
+  if(Date.now()-lastIn<800){e.preventDefault();acc=0;return;} /* vừa cuộn xong: nuốt quán tính */
+ }
+ e.preventDefault();acc+=e.deltaY;clearTimeout(tm);tm=setTimeout(()=>acc=0,200);
+ if(Math.abs(acc)>(sc?160:40)){go(cur+(acc>0?1:-1));acc=0;}
 },{passive:false});
 addEventListener('keydown',e=>{
  if(e.target.tagName==='SELECT')return;
@@ -672,8 +716,15 @@ addEventListener('keydown',e=>{
  if(['ArrowUp','PageUp'].includes(e.key))go(cur-1);
  if(S[cur].id==='sg'){if(e.key==='ArrowLeft')stepWeek(-1);if(e.key==='ArrowRight')stepWeek(1);}
 });
-let y0;addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
-addEventListener('touchend',e=>{if(e.target.closest('.scroll,.wsel'))return;const dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)>50)go(cur+(dy>0?1:-1));},{passive:true});
+let y0,sc0=null,top0=true,end0=true,settled=true;
+addEventListener('touchstart',e=>{y0=e.touches[0].clientY;
+ let sc=e.target.closest('.scroll');while(sc&&!canScroll(sc))sc=sc.parentElement&&sc.parentElement.closest('.scroll');sc0=sc;
+ settled=Date.now()-lastIn>600;
+ if(sc0){top0=sc0.scrollTop<=1;end0=sc0.scrollTop+sc0.clientHeight>=sc0.scrollHeight-2;}},{passive:true});
+addEventListener('touchend',e=>{if(e.target.closest('.wsel,.wtabs,.dside'))return;const dy=y0-e.changedTouches[0].clientY;
+ if(Math.abs(dy)<(sc0?110:60))return;
+ if(sc0&&((dy>0&&!end0)||(dy<0&&!top0)||!settled))return; /* phải đứng yên ở đầu/cuối danh sách rồi vuốt thêm 1 lần */
+ go(cur+(dy>0?1:-1));},{passive:true});
 mark();
 gsap.from('.slide.on h1,.slide.on .lead,.slide.on .kpi',{opacity:0,y:40,duration:1,stagger:.1,ease:'power3.out'});
 }
