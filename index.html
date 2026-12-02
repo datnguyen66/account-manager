@@ -356,20 +356,19 @@ function weekStats(w){
 }
 
 /* ===== ĐỒNG HỒ ===== */
-const GMAX=Math.max(k2*100,1),CX=150,CY=150,RR=108;
+const GMAX=Math.max(k1*100,1),CX=150,CY=150,RR=108;
 const pt=(a,r)=>[CX+r*Math.cos(a),CY-r*Math.sin(a)];
 (function buildGauge(){
- const N=14,gap=0.018;let s='<svg viewBox="0 0 300 190" class="gsvg" role="img" aria-label="Đồng hồ tăng trưởng tuần">';
+ const N=14,gap=0.018;let s='<svg viewBox="0 0 300 206" class="gsvg" role="img" aria-label="Đồng hồ tăng trưởng tuần">';
  s+=`<path d="M ${pt(Math.PI,RR+17).join(' ')} A ${RR+17} ${RR+17} 0 0 1 ${pt(0,RR+17).join(' ')}" fill="none" stroke="var(--line)" stroke-width="2" opacity=".7"/>`;
  for(let i=0;i<N;i++){
   const a0=Math.PI-(i/N)*Math.PI-gap,a1=Math.PI-((i+1)/N)*Math.PI+gap,t=i/(N-1);
   s+=`<path d="M ${pt(a0,RR).join(' ')} A ${RR} ${RR} 0 0 1 ${pt(a1,RR).join(' ')}" fill="none" stroke="hsl(${Math.round(t*130)},72%,54%)" stroke-width="22"/>`;
  }
- const fk=Math.min(1,k1*100/GMAX),ak=Math.PI-fk*Math.PI,[x1,y1]=pt(ak,RR+14),[x2,y2]=pt(ak,RR+24),[tx,ty]=pt(ak,RR+36);
- s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tx)" stroke-width="2"/>`;
- s+=`<text x="${tx}" y="${ty}" text-anchor="middle" fill="var(--mu)" font-size="11" font-weight="600">KB1 ${f(k1*100).replace(',00','')}%</text>`;
- s+=`<text x="${CX-RR}" y="${CY+24}" text-anchor="middle" fill="var(--mu)" font-size="11">0%</text>`;
- s+=`<text x="${CX+RR}" y="${CY+24}" text-anchor="middle" fill="var(--mu)" font-size="11">KB2 ${f(GMAX).replace(',00','')}%</text>`;
+ s+=`<text x="${CX-RR}" y="${CY+24}" text-anchor="middle" fill="var(--mu)" font-size="11" font-weight="600">0%</text>`;
+ s+=`<text id="gstart" x="${CX-RR}" y="${CY+40}" text-anchor="middle" fill="var(--tx)" font-size="11">—</text>`;
+ s+=`<text x="${CX+RR}" y="${CY+24}" text-anchor="middle" fill="var(--mu)" font-size="11" font-weight="600">KB1 ${f(GMAX).replace(',00','')}%</text>`;
+ s+=`<text id="gtarget" x="${CX+RR}" y="${CY+40}" text-anchor="middle" fill="var(--tx)" font-size="11">—</text>`;
  s+=`<g id="ndl"><polygon points="145,150 155,150 150,62" fill="var(--a2)"/><circle cx="150" cy="150" r="10" fill="var(--surf)" stroke="var(--a2)" stroke-width="3.5"/></g></svg>`;
  $('gsvg').innerHTML=s;
  $('gsel').innerHTML=wk.map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join('');
@@ -383,13 +382,17 @@ function renderGauge(animate){
  $('gsub').textContent=s.rows.length?(s.a.length+'/'+s.rows.length+' ngày đã có số dư cuối ngày'):'';
  const b=$('gbadge');
  let cls='n',txt='Chưa có dữ liệu';
- if(v!=null){if(v>=k2*100){cls='g';txt='Đạt KB2'}else if(v>=k1*100){cls='g';txt='Đạt KB1'}else if(v>=0){cls='a';txt='Dưới KB1'}else{cls='r';txt='Lỗ'}}
+ if(v!=null){if(v>=k1*100){cls='g';txt='Đạt KB1'}else if(v>=0){cls='a';txt='Dưới KB1'}else{cls='r';txt='Lỗ'}}
  b.className='badge '+cls;b.textContent=txt;
+ const r0=s.rows.find(r=>r.open!=null),startCap=r0?r0.open:null;
+ const tgt=s.kb!=null?s.kb:(startCap!=null?startCap*(1+k1):null);
+ document.getElementById('gstart').textContent=startCap!=null?'$'+f(startCap):'—';
+ document.getElementById('gtarget').textContent=tgt!=null?'$'+f(tgt):'—';
  const diff=s.end!=null&&s.kb!=null?s.end-s.kb:null;
  const sgn=n=>n==null?'—':(n>0?'+':'')+f(n);
  $('gstats').innerHTML=[
-  ['Lãi/Lỗ thuần tuần ($)',s.a.length?sgn(s.pl):'—',s.pl>0?'up':s.pl<0?'dn':''],
   ['Số dư cuối tuần ($)',s.end!=null?f(s.end):'—',''],
+  ['Lãi/Lỗ thuần tuần ($)',s.a.length?sgn(s.pl):'—',s.pl>0?'up':s.pl<0?'dn':''],
   ['Mục tiêu KB1 cuối tuần ($)',s.kb!=null?f(s.kb):'—',''],
   ['Chênh lệch vs KB1 ($)',sgn(diff),diff>0?'up':diff<0?'dn':'']
  ].map(k=>`<div class="kpi gstat"><small>${k[0]}</small><div class="${k[2]}">${k[1]}</div></div>`).join('');
